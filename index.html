@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>EUROQUIP · Acuerdo Comercial 2026 · REMOLSA (Gabriela Saldúa) · Ene–Nov 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  color-scheme:light;
+  --eq:#D71920; --eq-d:#A81118; --eq-l:#F04A50; --eq-bg:rgba(215,25,32,.09); --eq-bg2:rgba(215,25,32,.16);
+  --bg:#ffffff; --panel:#ffffff; --panel-h:#fcfcfd; --panel-s:#f4f5f7;
+  --ink:#101113; --text:#3f434a; --muted:#767b84; --faint:#9aa0a8;
+  --line:#e3e5ea; --line2:#eef0f3;
+  --green:#1E8E5A; --amber:#C77700; --amber-d:#C77700; --red:#D71920;
+  --slate:#2A2D31; --slate2:#6B7076; --steel:#9AA0A8;
+  --shadow:0 1px 2px rgba(16,17,19,.05);
+  --shadow-l:0 6px 24px rgba(16,17,19,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+::selection{background:rgba(215,25,32,.18)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 24px 64px}
+
+/* ---------- encabezado ---------- */
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 0;position:relative;z-index:40}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--eq)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:0}
+.brand{display:flex;align-items:center;gap:16px}
+.eqlogo{height:34px;width:auto;display:block}
+.eqfallback{display:none;font-size:21px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.eqfallback i{color:var(--eq);font-style:normal}
+.bsep{width:1px;height:30px;background:var(--line)}
+.brand h1{font-size:15.5px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.brand p{font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:.5px;margin-top:2px;text-transform:uppercase}
+.btn{border:none;border-radius:8px;padding:9px 15px;font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s;font-family:inherit}
+.btn-light{background:var(--eq);color:#fff}
+.btn-light:hover{background:var(--eq-d)}
+
+/* ---------- ficha del cliente ---------- */
+.clientbar{display:flex;align-items:stretch;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  background:var(--slate);border-radius:14px;padding:18px 22px;margin-top:22px;color:#fff;position:relative;overflow:hidden}
+.clientbar:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--eq)}
+.cb-main{padding-left:8px}
+.cb-tag{font-size:9.5px;font-weight:700;letter-spacing:1.2px;color:var(--eq-l);text-transform:uppercase}
+.cb-name{font-size:27px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:3px;color:#fff}
+.cb-sub{font-size:12.5px;color:#b9bec6;font-weight:500;margin-top:3px}
+.cb-meta{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.cb-meta > div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 14px;min-width:132px}
+.cb-meta span{display:block;font-size:9.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#9aa0a8}
+.cb-meta b{display:block;font-size:14.5px;font-weight:700;color:#fff;margin-top:2px;letter-spacing:-.01em}
+
+/* ---------- navegación ---------- */
+.tabs{display:flex;gap:4px;background:var(--panel-s);border:1px solid var(--line);border-radius:12px;padding:4px;margin:16px 0 14px;overflow-x:auto}
+.tab{flex:1;min-width:140px;border:none;background:transparent;padding:10px 14px;border-radius:9px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;font-family:inherit;white-space:nowrap}
+.tab:hover{background:#fff;color:var(--ink)}
+.tab.active{background:var(--eq);color:#fff;box-shadow:0 1px 3px rgba(215,25,32,.35)}
+.escbar{background:#fff;border-radius:12px;padding:12px 16px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:10px;z-index:30;border:1px solid var(--line);box-shadow:var(--shadow-l)}
+.escbar .lbl{font-size:10px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:5px}
+.esc-seg{display:flex;gap:5px;flex-wrap:wrap}
+.esc{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:9px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:.15s;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:104px}
+.esc small{font-size:10px;font-weight:500;opacity:.8}
+.esc:hover{background:var(--panel-s);color:var(--ink);border-color:#cfd3da}
+.esc.on{background:var(--eq-bg);color:var(--eq-d);border-color:var(--eq)}
+.escbar .meta-chip{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--panel-s);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:11.5px;font-weight:500}
+.chip b{color:var(--eq-d);font-weight:700}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.sec-title{display:flex;align-items:center;gap:9px;margin:28px 2px 12px;font-size:12.5px;font-weight:700;color:var(--ink);text-transform:uppercase;letter-spacing:.7px}
+.sec-title:before{content:"";width:3px;height:14px;background:var(--eq);border-radius:2px}
+.sec-title .sub{font-size:10.5px;font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0}
+
+/* ---------- KPIs ---------- */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpis.k4{grid-template-columns:repeat(4,1fr)}
+.kpi{background:var(--panel);border-radius:12px;padding:15px 16px 15px 19px;border:1px solid var(--line);position:relative;overflow:hidden;transition:.15s;box-shadow:var(--shadow)}
+.kpi:hover{border-color:#cfd3da;box-shadow:0 3px 10px rgba(16,17,19,.07)}
+.kpi .kt{font-size:10.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.kpi .kv{font-size:25px;font-weight:700;color:var(--ink);margin-top:7px;letter-spacing:-.03em}
+.kpi .kd{font-size:11.5px;font-weight:500;margin-top:4px;color:var(--muted)}
+.kpi .bar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--eq)}
+.kpi.b-navy .bar{background:var(--eq)}
+.kpi.b-teal .bar{background:var(--slate)}
+.kpi.b-blue .bar{background:var(--slate2)}
+.kpi.b-green .bar{background:var(--green)}
+.kpi.b-amber .bar{background:var(--amber)}
+.kpi.b-purple .bar{background:var(--eq-l)}
+.up{color:var(--green);font-weight:600} .down{color:var(--eq);font-weight:600}
+.mini-gauge{height:5px;background:var(--panel-s);border-radius:3px;margin-top:9px;overflow:hidden;border:1px solid var(--line2)}
+.mini-gauge span{display:block;height:100%;background:var(--eq);border-radius:3px}
+
+/* ---------- tarjetas ---------- */
+.grid{display:grid;gap:12px}
+.g-2{grid-template-columns:1.4fr 1fr} .g-2e{grid-template-columns:1fr 1fr} .g-3{grid-template-columns:1fr 1fr 1fr} .g-4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--panel);border-radius:12px;padding:16px 17px;border:1px solid var(--line);transition:.15s;box-shadow:var(--shadow)}
+.card:hover{border-color:#cfd3da}
+.card h3{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between;gap:10px;letter-spacing:-.01em}
+.card .hint{font-size:11px;color:var(--muted);font-weight:400;margin-bottom:12px}
+.grid>*{min-width:0}
+.card{min-width:0}
+.chart-box{position:relative;height:300px;min-width:0}
+.chart-box.sm{height:250px} .chart-box.lg{height:360px}
+.toggle{display:inline-flex;background:var(--panel-s);border-radius:8px;padding:2px;gap:2px;border:1px solid var(--line)}
+.toggle button{border:none;background:transparent;padding:5px 11px;border-radius:6px;font-size:11.5px;font-weight:600;color:var(--muted);cursor:pointer;font-family:inherit;transition:.15s}
+.toggle button.on{background:var(--eq);color:#fff}
+.tbl-tools{display:flex;align-items:center;gap:10px;margin-bottom:11px;flex-wrap:wrap}
+.search{border:1px solid var(--line);border-radius:9px;padding:7px 11px 7px 32px;font-size:12.5px;font-family:inherit;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23767b84' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") no-repeat 10px center;min-width:230px}
+.search::placeholder{color:var(--faint)}
+.search:focus{outline:none;border-color:var(--eq);box-shadow:0 0 0 3px rgba(215,25,32,.12)}
+
+/* ---------- tablas ---------- */
+.tbl-scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:520px;background:#fff}
+.tbl-scroll::-webkit-scrollbar{width:9px;height:9px}
+.tbl-scroll::-webkit-scrollbar-track{background:var(--panel-s)}
+.tbl-scroll::-webkit-scrollbar-thumb{background:#c9cdd4;border-radius:5px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{background:var(--slate);color:#fff;text-align:left;padding:10px 12px;font-weight:600;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;position:sticky;top:0;white-space:nowrap;z-index:2}
+tbody td{padding:8px 12px;border-bottom:1px solid var(--line2);color:var(--text)}
+tbody tr:hover{background:var(--panel-s)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+tbody td b{color:var(--ink)}
+tr.tot{font-weight:700;background:var(--eq-bg)}
+tr.tot td{color:var(--ink);border-bottom:1px solid #f0c9cb}
+.bdg{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10.5px;font-weight:700}
+.bdg.a{background:rgba(30,142,90,.12);color:#1E8E5A} .bdg.b{background:rgba(199,119,0,.12);color:#C77700} .bdg.c{background:var(--eq-bg);color:var(--eq-d)}
+.pos{color:var(--green);font-weight:700} .neg{color:var(--eq);font-weight:700} .neu{color:var(--muted);font-weight:500}
+.minibar{height:6px;background:var(--panel-s);border-radius:4px;overflow:hidden;min-width:60px}
+.minibar span{display:block;height:100%;background:var(--eq);border-radius:4px}
+.note{font-size:11.5px;color:var(--text);background:var(--panel-s);border:1px solid var(--line);border-left:3px solid var(--eq);border-radius:10px;padding:11px 15px;margin-top:8px}
+.note b{color:var(--ink);font-weight:700}
+.note.warn{border-left-color:var(--amber);background:rgba(199,119,0,.07)}
+.foot{text-align:center;color:var(--faint);font-size:11px;margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.rstate{display:inline-block;padding:2px 9px;border-radius:6px;font-size:10.5px;font-weight:700;letter-spacing:.2px}
+.rstate.ok{background:rgba(30,142,90,.12);color:#1E8E5A}
+.rstate.mid{background:rgba(199,119,0,.12);color:#C77700}
+.rstate.bad{background:var(--eq-bg);color:var(--eq-d)}
+.plan-list{list-style:none;margin:8px 0 0;padding:0}
+.plan-list li{position:relative;padding:9px 6px 9px 22px;font-size:12.5px;line-height:1.55;border-bottom:1px solid var(--line2);color:var(--text)}
+.plan-list li:last-child{border-bottom:none}
+.plan-list li:before{content:"";position:absolute;left:4px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--eq)}
+
+/* ---------- escalas ---------- */
+.esc-card{cursor:pointer;position:relative;overflow:hidden}
+.esc-card .pct{font-size:25px;font-weight:800;color:var(--ink);letter-spacing:-.03em}
+.esc-card .obj{font-size:15px;font-weight:700;color:var(--eq-d);margin-top:2px}
+.esc-card .dt{font-size:11px;color:var(--muted);margin-top:6px;font-weight:400;line-height:1.6}
+.esc-card:hover{background:var(--panel-h);border-color:#cfd3da}
+.esc-card.sel{border-color:var(--eq);background:var(--eq-bg);box-shadow:0 2px 10px rgba(215,25,32,.13)}
+.esc-card.sel:before{content:"SELECCIONADA";position:absolute;top:10px;right:10px;background:var(--eq);color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:6px;letter-spacing:.5px}
+.esc-card.sel .pct{padding-right:96px}
+.therm{margin:34px 8px 30px;position:relative}
+.therm .track{height:26px;border-radius:13px;background:var(--panel-s);border:1px solid var(--line);overflow:hidden;display:flex}
+.therm .fill{height:100%;background:var(--eq)}
+.therm .proj{height:100%;background:repeating-linear-gradient(45deg,rgba(215,25,32,.42) 0 8px,rgba(215,25,32,.16) 8px 16px)}
+.therm .mark{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--slate2)}
+.therm .mark span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:10px;font-weight:700;color:var(--muted);padding-bottom:3px}
+.therm .mark.hit{background:var(--green)}
+.therm .mark.hit span{color:var(--green)}
+.therm .mark.dn span{bottom:auto;top:100%;padding-bottom:0;padding-top:4px}
+.therm .mark:last-child span{left:auto;right:0;transform:none}
+.therm .legend{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--muted);font-weight:500;flex-wrap:wrap}
+.therm .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+th.sort{cursor:pointer;user-select:none}
+th.sort:hover{color:#fff;text-decoration:underline}
+.spark{display:inline-flex;align-items:flex-end;gap:2px;height:18px;width:58px}
+.spark i{flex:1;background:var(--eq);border-radius:1.5px;min-height:2px;opacity:.85}
+.spark i.z{background:#e3e5ea;opacity:1}
+.avr{padding:9px 2px;border-bottom:1px solid var(--line2)}
+.avr:last-child{border-bottom:none}
+.avr-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.avr-n{font-size:12px;font-weight:700;color:var(--ink)}
+.avr-v{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.avr-track{position:relative;height:9px;background:var(--panel-s);border:1px solid var(--line2);border-radius:5px}
+.avr-fill{position:absolute;left:0;top:0;bottom:0;border-radius:5px;max-width:100%}
+.avr-50{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--slate2);border-radius:1px}
+
+@media(max-width:1100px){.kpis,.kpis.k4,.g-4{grid-template-columns:repeat(2,1fr)}.g-2,.g-2e,.g-3{grid-template-columns:1fr}.escbar .meta-chip{margin-left:0}.cb-meta{margin-left:0}.cb-name{font-size:23px}}
+@media(max-width:760px){.g-2,.g-2e,.g-3,.g-4{grid-template-columns:1fr}.tab{min-width:120px}}
+@media(max-width:640px){.kpis,.kpis.k4,.g-4{grid-template-columns:1fr}.cb-meta > div{min-width:110px}}
+@media print{
+  .tabs,.escbar,.btn,.search{display:none!important}
+  .panel{display:none!important}.panel.active{display:block!important}
+  body{background:#fff;color:#111}
+  .topbar{border-bottom:2px solid #D71920}
+  .clientbar{background:#fff;color:#111;border:1px solid #999;border-left:5px solid #D71920}
+  .cb-name{color:#111}.cb-sub{color:#444}
+  .cb-meta > div{background:#fff;border:1px solid #ccc}.cb-meta b{color:#111}.cb-meta span{color:#666}
+  .card,.kpi{box-shadow:none;border:1px solid #ccc;background:#fff;break-inside:avoid}
+  .tbl-scroll{max-height:none}
+  thead th{background:#2A2D31!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <img class="eqlogo" alt="Euroquip"
+           src="https://cdn.prod.website-files.com/6a42a6ea27eb6bfbcbbbd79a/6a43dffe395aa260e1b4ab43_euroquip-logo-negro.webp"
+           onerror="this.style.display='none';document.getElementById('eqfb').style.display='block'">
+      <div class="eqfallback" id="eqfb">EURO<i>QUIP</i></div>
+      <div class="bsep"></div>
+      <div><h1>Acuerdo Comercial 2026 · Rebate por volumen</h1><p>Reporte de compras del distribuidor</p></div>
+    </div>
+    <button class="btn btn-light" onclick="window.print()">⤓ Exportar PDF</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="clientbar">
+    <div class="cb-main">
+      <div class="cb-tag">Distribuidor · Cliente C00969</div>
+      <div class="cb-name">REMOLSA</div>
+      <div class="cb-sub">Gabriela Saldúa Serrato · Ejecutivo: Rodolfo Quirino Perdomo</div>
+    </div>
+    <div class="cb-meta">
+      <div><span>Periodo</span><b>Ene – Nov 2026</b></div>
+      <div><span>Datos al</span><b>30 nov 2026</b></div>
+      <div><span>Compra acumulada</span><b id="cb-acum">—</b></div>
+      <div><span>Escala activa</span><b id="cb-esc">—</b></div>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-t="res">Resumen 2026</button>
+    <button class="tab" data-t="met">Metas por categoría</button>
+    <button class="tab" data-t="reb">Rebate & Escenarios</button>
+    <button class="tab" data-t="comp">2025 vs 2026</button>
+    <button class="tab" data-t="prod">Productos</button>
+  </div>
+  <div class="escbar">
+    <div>
+      <div class="lbl">Meta · escala de rebate</div>
+      <div class="esc-seg" id="esc-seg"></div>
+    </div>
+    <div class="meta-chip">
+      <span class="chip" id="chip-meta"></span>
+      <span class="chip" id="chip-rebate"></span>
+    </div>
+  </div>
+
+  <section class="panel active" id="p-res">
+    <div class="sec-title">Indicadores <span class="sub" id="res-sub"></span></div>
+    <div class="kpis" id="kpi-res"></div>
+    <div class="sec-title">Noviembre 2026 · mes cerrado <span class="sub" id="nov-sub"></span></div>
+    <div class="note">Noviembre ya está <b>completo</b> y entra como mes real en todas las vistas. El <b>rebate semestral S1 se sigue midiendo sobre Ene–Jun</b>; julio a noviembre forman el segundo semestre y suman al avance anual. La proyección ahora corre <b>solo en diciembre</b>.</div>
+    <div class="note warn" id="warn-res"></div>
+    <div class="kpis" id="kpi-nov" style="margin-top:12px"></div>
+    <div class="grid g-2e" style="margin-top:14px">
+      <div class="card"><h3>Calibración: lo que proyectamos vs lo que pasó</h3><div class="hint" id="novm-hint"></div><div class="chart-box"><canvas id="c-nov"></canvas></div></div>
+      <div class="card"><h3>Desviación por método</h3><div class="hint">Lo que cada método del modelo de octubre estimaba para noviembre, contra el cierre real · la banda de ±35% sí contuvo el resultado</div><div class="tbl-scroll"><table id="t-nov"></table></div></div>
+    </div>
+
+    <div class="sec-title">Evolución mensual vs meta</div>
+    <div class="grid g-2">
+      <div class="card"><h3>Compra mensual 2026 vs meta de la escala</h3><div class="hint" id="evol-hint"></div><div class="chart-box lg"><canvas id="c-evol"></canvas></div></div>
+      <div class="card"><h3>Detalle mensual</h3><div class="hint">Real vs meta mensual de la escala seleccionada · Ene–Nov cerrados</div><div class="tbl-scroll" style="max-height:360px"><table id="t-mes"></table></div></div>
+    </div>
+    <div class="sec-title">Acumulado y mezcla de categorías</div>
+    <div class="grid g-2">
+      <div class="card"><h3>Acumulado: real + proyección vs meta</h3><div class="hint">Línea sólida = real · punteada = proyección · gris = ritmo de meta</div><div class="chart-box lg"><canvas id="c-acum"></canvas></div></div>
+      <div class="card"><h3>Participación por categoría 2026</h3><div class="hint">Compra Ene–Nov por línea de producto</div><div class="chart-box lg"><canvas id="c-cat"></canvas></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-met">
+    <div class="sec-title">Cumplimiento por categoría <span class="sub" id="met-sub"></span></div>
+    <div class="note">Metas por categoría según el <b>Acuerdo Comercial 2026</b>. La <b>meta del periodo</b> es proporcional a 6 de 12 meses (50% de la meta anual de la escala seleccionada), porque el <b>corte que paga el rebate semestral es Ene–Jun</b>. Julio a noviembre se muestran aparte porque ya pertenecen al <b>segundo semestre</b>: suman al avance anual pero no alteran el cumplimiento de S1.</div>
+    <div class="grid g-2" style="margin-top:14px">
+      <div class="card"><h3>Meta del periodo vs real (Ene–Jun + 2º semestre)</h3><div class="hint" id="mc-hint"></div><div class="chart-box lg"><canvas id="c-metacat"></canvas></div></div>
+      <div class="card"><h3>Detalle por categoría</h3><div class="hint">Verde ≥100% · ámbar 80–99% · rojo &lt;80% del periodo</div><div class="tbl-scroll" style="max-height:420px"><table id="t-metacat"></table></div></div>
+    </div>
+    <div class="sec-title">Avance anual por categoría</div>
+    <div class="card"><h3>% de la meta anual ya cubierto</h3><div class="hint">Incluye julio a noviembre · ordenado por peso de la meta (las categorías más importantes primero) · barra = avance sobre la meta anual (tope visual 100%) · marca vertical = 50% esperado al semestre · el % exacto va en texto</div><div id="avance-list"></div></div>
+  </section>
+
+  <section class="panel" id="p-reb">
+    <div class="sec-title">Escalas del acuerdo <span class="sub">· clic en una tarjeta para usarla como meta activa</span></div>
+    <div class="grid g-4" id="esc-cards"></div>
+    <div class="sec-title">Termómetro anual</div>
+    <div class="card">
+      <h3>Avance real + proyección vs los 4 objetivos</h3>
+      <div class="hint" id="therm-hint"></div>
+      <div class="therm" id="therm"></div>
+    </div>
+    <div class="sec-title">Proyección de cierre 2026</div>
+    <div class="kpis" id="kpi-reb"></div>
+    <div class="grid g-2" style="margin-top:14px">
+      <div class="card"><h3>2026: real + proyección vs 2025</h3><div class="hint">Sólida = real (Ene–Nov) · punteada = proyección Dic · sombra = rango de escenarios (±35%)</div><div class="chart-box lg"><canvas id="c-fc"></canvas></div></div>
+      <div class="card"><h3>Detalle de proyección</h3><div class="hint">Mes a mes · Ene–Nov reales · Dic por estacionalidad 2025 + tendencia, con bandas de ±35%</div><div class="tbl-scroll" style="max-height:420px"><table id="t-fc"></table></div></div>
+    </div>
+    <div class="sec-title">Corte semestral y condiciones</div>
+    <div class="grid g-2e">
+      <div class="card"><h3>Semestre 1 (Ene–Jun) · pago semestral</h3><div id="sem-body"></div></div>
+      <div class="card"><h3>Condiciones del acuerdo</h3><ul class="plan-list"><li>El rebate aplica únicamente sobre <b>compras facturadas</b> (los BO se evalúan caso por caso).</li><li>Liquidación <b>semestral y/o anual</b> vía nota de crédito, previa validación comercial y de finanzas.</li><li>Si no se logra la meta máxima en el semestre, hay <b>recuperación anual</b>: se paga la diferencia contra lo ya acreditado.</li><li>El distribuidor debe estar <b>al corriente en pagos</b> y cumplir políticas de crédito.</li></ul></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-comp">
+    <div class="sec-title">Comparativo Ene–Jun · 2025 vs 2026 <span class="sub">· julio a noviembre se muestran aparte por pertenecer al segundo semestre</span></div>
+    <div class="note"><b>Nota:</b> el comparativo usa la <b>compra facturada</b> registrada en sistema. La base del acuerdo ($36,096,799) incluye además BO de 2025, por lo que puede diferir ligeramente del facturado.</div>
+    <div class="kpis k4" style="margin-top:14px" id="kpi-comp"></div>
+    <div class="sec-title">Mes contra mes</div>
+    <div class="grid g-2">
+      <div class="card"><h3>Compra mensual · 2025 vs 2026</h3><div class="hint">Ene–Nov completos en ambos años · el corte del rebate S1 sigue siendo Ene–Jun</div><div class="chart-box lg"><canvas id="c-comp"></canvas></div></div>
+      <div class="card"><h3>Detalle mensual</h3><div class="hint">Variación absoluta y porcentual</div><div class="tbl-scroll" style="max-height:360px"><table id="t-comp"></table></div></div>
+    </div>
+    <div class="sec-title">Por categoría</div>
+    <div class="grid g-2">
+      <div class="card"><h3>Categorías · 2025 vs 2026 (Ene–Jun)</h3><div class="hint">Compra facturada por línea de producto</div><div class="chart-box lg"><canvas id="c-compcat"></canvas></div></div>
+      <div class="card"><h3>Detalle por categoría</h3><div class="hint">Crecimiento comparable por línea</div><div class="tbl-scroll" style="max-height:360px"><table id="t-compcat"></table></div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="p-prod">
+    <div class="sec-title">Productos 2026 <span class="sub">· Ene–Nov cerrados · la búsqueda filtra tabla y gráfica en vivo</span></div>
+    <div class="kpis k4" id="kpi-prod"></div>
+    <div class="grid g-2e" style="margin-top:14px">
+      <div class="card"><h3>Top 20 códigos <span class="toggle" id="tg-prod"><button class="on" data-m="money">Por $</button><button data-m="qty">Por unidades</button></span></h3><div class="hint" id="top-hint">Alterna entre pesos y unidades · responde a la búsqueda</div><div class="chart-box" style="height:430px"><canvas id="c-top"></canvas></div></div>
+      <div class="card"><h3>Ranking completo</h3><div class="tbl-tools"><input class="search" id="s-prod" placeholder="Buscar código, descripción o categoría..."></div><div class="tbl-scroll" style="max-height:430px"><table id="t-prod"></table></div></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>Top códigos por mes <span class="toggle" id="tg-mes"></span></h3><div class="hint" id="topmes-hint"></div><div class="chart-box" style="height:380px"><canvas id="c-topmes"></canvas></div></div>
+  </section>
+
+  <div class="foot"><b>EUROQUIP · Acuerdo Comercial 2026 · Rebate por volumen</b><br>Distribuidor <b>REMOLSA</b> — Gabriela Saldúa Serrato, cliente C00969 · Datos al 30 de noviembre de 2026 · export de ventas de noviembre 2026<br>Fuentes: compras 2026 <b>VENTAS 2026 RODO.xlsx</b> (Ene–Oct) + <b>VENTAS NOV-RODO.xlsx</b> (noviembre), filtrado a Gabriela Saldúa Serrato, neto de notas de crédito · Metas: <b>Acuerdo Comercial por Volumen (Rebate) 24-mar-2026</b> · 2025 facturado desde sistema</div>
+</div>
+
+<script>
+const D = {"m25":[1328972.37,1968387.44,4800908.06,3565944.89,2097496.71,2887420.51,2092775.75,4057984.39,2901800.19,4012785.22,2378751.44,4051784.56],"m26":[2363134.97,5208326.44,3928147.6,5488711.22,6662207.05,4955861.12,4588286.97,3140911.54,3960003.59,5258905.69,3398562.84,0.0],"cat26":{"COCCIÓN":15673609.57,"REFRI PROFESIONAL":9517551.76,"REFRI. COMERCIAL":1909954.62,"MOBILIARIO":565312.3,"HORNOS":386244.67,"PROCESAMIENTO":269570.22,"OTROS":160945.09,"BEBIDAS":74941.57,"SNACKS":48258.6},"cat25jj":{"COCCIÓN":11199718.62,"REFRI PROFESIONAL":3262396.76,"REFRI. COMERCIAL":1235426.55,"MOBILIARIO":776755.62,"HORNOS":85161.11,"PROCESAMIENTO":43231.65,"OTROS":40368.0,"LAVADO":3164.07,"BEBIDAS":2907.6},"prods":[{"c":"GPPL-03-00","d":"PLANCHA DE 3FT SILVER","g":"COCCIÓN","u":772,"v":7164368.44,"m":[32,86,60,65,90,90,80,55,75,95,44],"vm":[296968.64,798103.22,556816.2,603217.55,835224.3,835224.3,742421.6,510414.85,696020.25,881625.65,408331.88]},{"c":"GFR-321-09","d":"FREIDOR A GAS DE 21 LITROS RS DRAGO","g":"COCCIÓN","u":569,"v":5554532.48,"m":[20,45,50,40,78,90,54,30,55,87,20],"vm":[195238.4,439286.4,488096.0,390476.8,761429.76,878572.8,527143.68,292857.6,536905.6,849287.04,195238.4]},{"c":"GFR-216-09","d":"FREIDOR A GAS DE 16 LITROS DRAGO RS","g":"COCCIÓN","u":386,"v":3252188.96,"m":[20,30,45,29,26,50,59,22,30,60,15],"vm":[168507.2,252760.8,379141.2,244335.44,219059.36,421268.0,497096.24,185357.92,252760.8,505521.6,126380.4]},{"c":"GPPA-200-V","d":"PARRILLA DE 2 QUEMADORES CON PATAS","g":"COCCIÓN","u":707,"v":2923515.7,"m":[29,70,50,60,85,70,82,46,75,99,41],"vm":[119917.9,289457.0,206755.0,248106.0,351483.5,289457.0,339078.2,190214.6,310132.5,409374.9,169539.1]},{"c":"GPPL-04-00","d":"PLANCHA DE 4FT SILVER","g":"COCCIÓN","u":202,"v":2454657.23,"m":[15,45,10,10,10,25,25,9,16,31,6],"vm":[184395.0,553185.0,122930.0,122930.0,122930.0,307325.0,307325.0,106495.73,189325.74,366818.61,70997.15]},{"c":"RVI-600","d":"REFRIGERADOR VERTICAL CON PUERTA EN INOX 19 PIES Y ETL","g":"REFRI PROFESIONAL","u":177,"v":2330876.95,"m":[9,13,31,20,9,20,20,20,0,10,25],"vm":[120119.43,165731.39,409504.54,260034.69,114547.64,258196.27,258515.19,251513.18,0.0,134215.85,358498.77]},{"c":"ME-1P-SS-01","d":"MESA PARA ENSALADAS 1 PUERTAS 698MM DE FRENTE","g":"REFRI PROFESIONAL","u":143,"v":2274256.93,"m":[5,6,10,10,25,25,5,25,0,0,32],"vm":[80816.55,93893.12,164233.14,150004.98,373218.09,394842.47,79538.76,384859.64,0.0,0,552850.18]},{"c":"GES-040-000","d":"ESTUFA CON 4 QUEMADORES Y HORNO","g":"COCCIÓN","u":118,"v":1849650.0,"m":[10,16,0,20,0,15,5,8,15,0,29],"vm":[156750.0,250800.0,0.0,313500.0,0.0,235125.0,78375.0,125400.0,235125.0,0,454575.0]},{"c":"RVI-400","d":"REFRIGERADOR VERTICAL CON PUERTA EN INOX 13 PIES Y ETL","g":"REFRI PROFESIONAL","u":142,"v":1394294.27,"m":[12,25,5,13,20,15,14,17,21,0,0],"vm":[121256.9,243783.47,51336.43,129418.86,196146.56,148668.45,137994.57,163565.44,202123.59,0,0]},{"c":"ME-2P-SS-01","d":"MESA PARA ENSALADAS 2 PUERTAS 1188MM DE FRENTE","g":"REFRI PROFESIONAL","u":93,"v":1923060.88,"m":[10,10,10,10,5,0,22,0,0,25,1],"vm":[218883.18,210392.56,217169.06,202090.04,96653.74,0.0,448928.44,0.0,0.0,506065.74,22878.12]},{"c":"GPPA-400-V","d":"PARRILLA DE 4 QUEMADORES CON PATAS","g":"COCCIÓN","u":175,"v":1332030.98,"m":[10,30,15,5,30,15,22,0,25,15,8],"vm":[76285.02,230862.54,114427.52,38142.51,228855.04,114427.52,167827.03,0.0,190712.53,112518.19,57973.08]},{"c":"F4T151514-12L","d":"FREGADERO CON 4 TINAS","g":"MOBILIARIO","u":166,"v":1270198.8,"m":[0,45,0,0,9,0,0,20,70,22,0],"vm":[0.0,344331.0,0.0,0.0,68866.2,0.0,0.0,153036.0,535626.0,168339.6,0]},{"c":"ME-2P-SS-03","d":"MESA PARA ENSALADAS 2 PUERTAS 920MM DE FRENTE","g":"REFRI PROFESIONAL","u":61,"v":1222094.53,"m":[1,15,5,5,20,0,0,0,0,5,10],"vm":[20810.29,297778.83,102956.08,95576.13,380884.42,0.0,0.0,0.0,0.0,100238.19,223850.59]},{"c":"GPAS-02-00","d":"ASADOR DE 2FT SILVER RADIANTES DE INOX","g":"COCCIÓN","u":142,"v":1035357.84,"m":[5,20,10,0,20,20,15,6,12,29,5],"vm":[36456.26,145825.05,72912.53,0.0,145825.05,145825.05,109368.78,43747.51,87495.03,211446.32,36456.26]},{"c":"GPPL-02-00","d":"PLANCHA DE 2FT SILVER","g":"COCCIÓN","u":101,"v":776715.46,"m":[10,10,5,5,15,8,14,6,15,10,3],"vm":[76902.52,76902.52,38451.26,38451.26,115353.78,61522.02,107663.53,46141.51,115353.78,76902.52,23070.76]},{"c":"GFR-105-00","d":"FREIDOR A GAS DE 5 LITROS","g":"COCCIÓN","u":198,"v":617761.98,"m":[10,30,25,10,30,15,20,10,15,25,8],"vm":[31200.1,93600.3,78000.25,31200.1,93600.3,46800.15,62400.2,31200.1,46800.15,78000.25,24960.08]},{"c":"CV-1PS-SS-01","d":"CONGELADOR EN INOXIDABLE 1 PUERTA SOLIDA","g":"REFRI PROFESIONAL","u":21,"v":483566.37,"m":[0,3,0,5,10,0,0,0,3,0,0],"vm":[0.0,72240.91,0.0,114861.38,228971.1,0.0,0.0,0.0,67492.98,0,0]},{"c":"BRM-2C-SS-02","d":"BASE REFRIGERADA MODULARES 1318 MM","g":"REFRI PROFESIONAL","u":18,"v":411323.21,"m":[0,0,0,10,3,0,0,5,0,0,0],"vm":[0.0,0.0,0.0,229722.76,69187.6,0.0,0.0,112412.85,0.0,0,0]},{"c":"GCO613","d":"HORNO GAS CONVECCION","g":"HORNOS","u":13,"v":510900.0,"m":[0,0,0,5,0,0,0,0,5,2,1],"vm":[0.0,0.0,0.0,196500.0,0.0,0.0,0.0,0.0,196500.0,78600,39300.0]},{"c":"RV-2PS-SS-01","d":"REFRIGERADOR EN INOXIDABLE 2 PUERTA SOLIDAS","g":"REFRI PROFESIONAL","u":16,"v":446259.89,"m":[0,0,0,9,1,0,0,3,0,0,3],"vm":[0.0,0.0,0.0,270422.33,26061.86,0.0,0.0,85717.9,0.0,0,64057.8]},{"c":"GPAS-03-00","d":"ASADOR DE 3FT SILVER RADIANTES INOX","g":"COCCIÓN","u":45,"v":386442.94,"m":[2,7,1,7,0,11,4,3,5,3,2],"vm":[17175.24,60113.35,8587.62,60113.35,0.0,94463.83,34350.48,25762.86,42938.11,25762.86,17175.24]},{"c":"GPFO-01-SH","d":"ESTUFON A GAS PROPANO DE 1 SECCION ALTURA ESTANDAR","g":"COCCIÓN","u":74,"v":381729.0,"m":[0,20,5,5,5,7,19,5,0,5,3],"vm":[0.0,103170.0,25792.5,25792.5,25792.5,36109.5,98011.5,25792.5,0.0,25792.5,15475.5]},{"c":"RBB-2P-SS-01","d":"REFRIGERADOR BAJO BARRA 2 PUERTAS","g":"REFRI PROFESIONAL","u":27,"v":496955.55,"m":[2,2,7,2,3,0,0,0,1,10,0],"vm":[38785.39,37134.53,135228.94,37501.24,51374.26,0.0,0.0,0.0,17119.63,179811.56,0]},{"c":"RVC-2PC-950","d":"REFRIGERADOR 2 PUERTAS DE CRISTAL 950 L","g":"REFRI. COMERCIAL","u":13,"v":313496.5,"m":[0,0,5,0,0,5,3,0,0,0,0],"vm":[0.0,0.0,124403.38,0.0,0.0,118183.2,70909.92,0.0,0.0,0,0]},{"c":"CV-1PC-SS-01","d":"CONGELADOR EN INOXIDABLE 1 PUERTA DE CRISTAL","g":"REFRI PROFESIONAL","u":12,"v":308400.87,"m":[0,0,0,0,12,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,308400.87,0.0,0.0,0.0,0.0,0,0]},{"c":"RVC-1PC-382","d":"REFRIGERADOR 1 PUERTA DE CRISTAL 382 L ICEHAUS","g":"REFRI. COMERCIAL","u":26,"v":388893.14,"m":[0,0,7,5,0,0,0,8,0,6,0],"vm":[0.0,0.0,103883.44,74202.46,0.0,0.0,0.0,118723.93,0.0,92083.31,0]},{"c":"RVC-1PC-530","d":"REFRIGERADOR 1 PUERTA DE CRISTAL 530 L","g":"REFRI. COMERCIAL","u":18,"v":290204.1,"m":[0,0,0,5,0,10,3,0,0,0,0],"vm":[0.0,0.0,0.0,80612.25,0.0,161224.5,48367.35,0.0,0.0,0,0]},{"c":"BRM-2C-SS-01","d":"BASE REFRIGERADA MODULARES 924 MM","g":"REFRI PROFESIONAL","u":13,"v":288529.77,"m":[0,0,5,3,5,0,0,0,0,0,0],"vm":[0.0,0.0,116902.06,65363.29,106264.42,0.0,0.0,0.0,0.0,0,0]},{"c":"RVC-1PC-254","d":"REFRIGERADOR 1 PUERTA DE CRISTAL 240 L","g":"REFRI. COMERCIAL","u":19,"v":255725.21,"m":[0,0,7,0,0,0,7,5,0,0,0],"vm":[0.0,0.0,94214.55,0.0,0.0,0.0,94214.55,67296.11,0.0,0,0]},{"c":"GFR-540-09","d":"FREIDOR A GAS DE 40 LITROS DRAGO RS","g":"COCCIÓN","u":19,"v":237792.75,"m":[5,0,4,0,5,0,0,0,5,0,0],"vm":[65824.98,0.0,50026.99,0.0,62533.74,0.0,0.0,0.0,59407.04,0,0]},{"c":"CV-2PS-SS-01","d":"CONGELADOR EN INOXIDABLE 2 PUERTAS SOLIDAS","g":"REFRI PROFESIONAL","u":10,"v":325956.78,"m":[0,2,0,0,5,0,0,0,0,0,3],"vm":[0.0,72021.24,0.0,0.0,160686.07,0.0,0.0,0.0,0.0,0,93249.47]},{"c":"RBB-3P-SS-01","d":"REFRIGERADOR BAJO BARRA 3 PUERTAS","g":"REFRI PROFESIONAL","u":9,"v":229688.53,"m":[0,1,0,3,5,0,0,0,0,0,0],"vm":[0.0,26113.61,0.0,78905.83,124669.09,0.0,0.0,0.0,0.0,0,0]},{"c":"BRM-4C-SS-01","d":"BASE REFRIGERADA MODULARES 1830 MM","g":"REFRI PROFESIONAL","u":7,"v":229198.53,"m":[0,1,0,3,3,0,0,0,0,0,0],"vm":[0.0,34027.7,0.0,97815.83,97355.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CBR-2PC-SS-02","d":"CONTRA BARRA REFRIGERADA 2 PUERTAS DE CRISTAL","g":"REFRI PROFESIONAL","u":12,"v":215320.95,"m":[0,0,0,2,2,3,5,0,0,0,0],"vm":[0.0,0.0,0.0,37336.42,35458.34,53327.6,89198.59,0.0,0.0,0,0]},{"c":"RV-1PS-SS-01","d":"REFRIGERADOR EN INOXIDABLE 1 PUERTA SOLIDA","g":"REFRI PROFESIONAL","u":22,"v":427294.69,"m":[0,0,0,0,11,0,0,0,0,10,1],"vm":[0.0,0.0,0.0,0.0,213502.5,0.0,0.0,0.0,0.0,198739.08,15053.11]},{"c":"RV-2PC-SS-01","d":"REFRIGERADOR EN INOXIDABLE 2 PUERTAS CRISTAL","g":"REFRI PROFESIONAL","u":12,"v":326531.83,"m":[0,0,0,0,6,1,0,0,0,0,5],"vm":[0.0,0.0,0.0,0.0,167793.81,28380.74,0.0,0.0,0.0,0,130357.28]},{"c":"ME-2P-SS-02","d":"MESA PARA ENSALADAS 2 PUERTAS 1529MM DE FRENTE","g":"REFRI PROFESIONAL","u":8,"v":195232.21,"m":[0,0,3,0,0,0,0,5,0,0,0],"vm":[0.0,0.0,77744.28,0.0,0.0,0.0,0.0,117487.93,0.0,0,0]},{"c":"CBB-2P-SS-01","d":"CONGELADOR BAJO BARRA 2 PUERTAS","g":"REFRI PROFESIONAL","u":9,"v":189322.65,"m":[0,0,2,2,1,0,2,2,0,0,0],"vm":[0.0,0.0,45392.21,41459.71,20632.28,0.0,41440.89,40397.56,0.0,0,0]},{"c":"GES-060-000","d":"ESTUFA DE 6 QUEMADORES Y HORNO","g":"COCCIÓN","u":12,"v":214060.0,"m":[0,2,0,2,0,2,3,0,1,0,2],"vm":[0.0,36128.51,0.0,36128.51,0.0,36128.51,54192.76,0.0,17160.57,0,34321.14]},{"c":"RVC-2PC-1123","d":"REFRIGERADOR 2 PUERTAS CRISTAL 1123 L","g":"REFRI. COMERCIAL","u":7,"v":179230.8,"m":[0,0,2,5,0,0,0,0,0,0,0],"vm":[0.0,0.0,51208.8,128022.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"ME-3P-SS-01","d":"MESA PARA ENSALADAS 3 PUERTAS 1787MM DE FRENTE","g":"REFRI PROFESIONAL","u":6,"v":165853.88,"m":[0,0,0,3,3,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,85139.55,80714.33,0.0,0.0,0.0,0.0,0,0]},{"c":"CBR-3PC-SS-01","d":"CONTRA BARRA REFRIGERADA 3 PUERTAS DE CRISTAL","g":"REFRI PROFESIONAL","u":9,"v":202298.65,"m":[0,0,0,2,5,0,0,0,0,0,2],"vm":[0.0,0.0,0.0,49563.55,112794.98,0.0,0.0,0.0,0.0,0,39940.12]},{"c":"MH-127-BB","d":"MAQUINA DE HIELO DE 127KG/DIA","g":"OTROS","u":9,"v":160945.09,"m":[0,0,4,0,5,0,0,0,0,0,0],"vm":[0.0,0.0,72606.46,0.0,88338.63,0.0,0.0,0.0,0.0,0,0]},{"c":"CBR-2PC-SS-01","d":"CONTRA BARRA REFRIGERADA 2 PUERTAS DE CRISTAL","g":"REFRI PROFESIONAL","u":7,"v":148974.17,"m":[0,0,0,2,5,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,42709.75,106264.42,0.0,0.0,0.0,0.0,0,0]},{"c":"CTC-07-G","d":"CONGELADOR TAPA DE COFRE DE 07 FT CU DRAGO","g":"REFRI. COMERCIAL","u":30,"v":136936.8,"m":[0,0,0,12,0,10,0,0,8,0,0],"vm":[0.0,0.0,0.0,54583.2,0.0,47880.0,0.0,0.0,34473.6,0,0]},{"c":"RBB-2P-SS-02","d":"REFRIGERADOR BAJO BARRA 2 PUERTAS 1562 MM","g":"REFRI PROFESIONAL","u":6,"v":126760.16,"m":[0,2,0,0,2,0,2,0,0,0,0],"vm":[0.0,43432.2,0.0,0.0,41349.17,0.0,41978.79,0.0,0.0,0,0]},{"c":"CTC-05-G","d":"CONGELADOR TAPA DE COFRE DE 05 FT CU DRAGO","g":"REFRI. COMERCIAL","u":29,"v":115001.78,"m":[5,0,0,7,0,0,5,0,12,0,0],"vm":[20947.5,0.0,0.0,27860.18,0.0,0.0,20947.5,0.0,45246.6,0,0]},{"c":"KIT-FILTERS-10","d":"KIT DE FILTROS TIPO U PARA CAMPANA 10'","g":"MOBILIARIO","u":57,"v":109782.0,"m":[0,0,0,0,0,57,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,109782.0,0.0,0.0,0.0,0,0]},{"c":"CBB-1P-SS-01","d":"CONGELADOR BAJO BARRA 1 PUERTA","g":"REFRI PROFESIONAL","u":7,"v":104645.22,"m":[0,0,0,2,5,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,30001.0,74644.22,0.0,0.0,0.0,0.0,0,0]},{"c":"CTC-24-SS-G","d":"CONGELADOR TAPA DE COFRE GRIS DE 24 FT CU ICEHAUS TAPA DE INOX","g":"REFRI. COMERCIAL","u":8,"v":103147.82,"m":[0,0,0,0,8,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,103147.82,0.0,0.0,0.0,0.0,0,0]},{"c":"LISAXAF013","d":"HORNO LISA 3 460X330","g":"HORNOS","u":10,"v":102223.32,"m":[10,0,0,0,0,0,0,0,0,0,0],"vm":[102223.32,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CBB-2P-SS-02","d":"CONGELADOR BAJO BARRA 2 PUERTAS","g":"REFRI PROFESIONAL","u":4,"v":100611.17,"m":[0,2,0,0,2,0,0,0,0,0,0],"vm":[0.0,51467.16,0.0,0.0,49144.01,0.0,0.0,0.0,0.0,0,0]},{"c":"VS-68-C","d":"VITRINA SOBREMOSTRADOR REFRIGERADA CURVA 68cm","g":"REFRI. COMERCIAL","u":10,"v":98000.1,"m":[10,0,0,0,0,0,0,0,0,0,0],"vm":[98000.1,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"RBB-1P-SS-01","d":"REFRIGERADOR BAJO BARRA 1 PUERTA","g":"REFRI PROFESIONAL","u":11,"v":151111.29,"m":[0,2,0,2,2,0,1,0,0,4,0],"vm":[0.0,28013.77,0.0,26875.89,26746.34,0.0,13538.25,0.0,0.0,55937.04,0]},{"c":"CHPC-260","d":"CONGELADOR HORIZONTAL PALETERO CURVO 260L","g":"REFRI. COMERCIAL","u":10,"v":93787.8,"m":[0,0,0,10,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,93787.8,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"GGR-001-02","d":"HORNO TRADICIONAL HT-3","g":"HORNOS","u":7,"v":87521.35,"m":[0,2,0,1,0,4,0,0,0,0,0],"vm":[0.0,25006.1,0.0,12503.05,0.0,50012.2,0.0,0.0,0.0,0,0]},{"c":"CTC-16-G","d":"CONGELADOR TAPA DE COFRE GRIS DE 16 FT CU DRAGO","g":"REFRI. COMERCIAL","u":8,"v":72667.88,"m":[3,0,0,5,0,0,0,0,0,0,0],"vm":[28129.5,0.0,0.0,44538.38,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CTC-10-G","d":"CONGELADOR TAPA DE COFRE DE 10 FT CU DRAGO","g":"REFRI. COMERCIAL","u":12,"v":69393.23,"m":[5,0,0,7,0,0,0,0,0,0,0],"vm":[29782.5,0.0,0.0,39610.73,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CHPC-560","d":"CONGELADOR HORIZONTAL PALETERO CURVO 560L","g":"REFRI. COMERCIAL","u":4,"v":58936.79,"m":[0,0,0,3,1,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,45334.92,13601.87,0.0,0.0,0.0,0.0,0,0]},{"c":"CTC-24-G","d":"CONGELADOR TAPA DE COFRE GRIS DE 24 FT CU DRAGO","g":"REFRI. COMERCIAL","u":6,"v":68412.5,"m":[0,0,0,5,0,0,0,0,0,0,1],"vm":[0.0,0.0,0.0,58700.0,0.0,0.0,0.0,0.0,0.0,0,9712.5]},{"c":"BME-3-120-EG-CT","d":"BAÑO MARIA ELECTRICO DE 3 INSERTOS CON TINAS INCLUIDAS","g":"MOBILIARIO","u":8,"v":76319.44,"m":[0,0,1,0,0,0,0,5,0,0,2],"vm":[0.0,0.0,9595.1,0.0,0.0,0.0,0.0,45808.2,0.0,0,20916.14]},{"c":"CHPC-360","d":"CONGELADOR HORIZONTAL PALETERO CURVO 360L","g":"REFRI. COMERCIAL","u":5,"v":55043.48,"m":[0,0,0,5,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,55043.48,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"GPPA-600-V","d":"PARRILLA DE 6 QUEMADORES CON PATAS","g":"COCCIÓN","u":6,"v":54998.41,"m":[0,5,0,0,0,1,0,0,0,0,0],"vm":[0.0,45030.01,0.0,0.0,0.0,9968.4,0.0,0.0,0.0,0,0]},{"c":"CHPC-160","d":"CONGELADOR HORIZONTAL PALETERO CURVO 160L","g":"REFRI. COMERCIAL","u":7,"v":51001.18,"m":[0,0,0,7,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,51001.18,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"BP-40-G","d":"BATIDORA PLANETARIA 40 L GRIS 3 VELOCIDADES 110 V","g":"PROCESAMIENTO","u":2,"v":49661.18,"m":[0,0,0,1,1,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,24830.59,24830.59,0.0,0.0,0.0,0.0,0,0]},{"c":"BME-2-120-EG-CT","d":"BAÑO MARIA ELECTRICO DE 2 INSERTOS CON TINAS INCLUIDAS","g":"MOBILIARIO","u":13,"v":111322.7,"m":[0,0,0,0,0,0,0,0,6,4,3],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,48661.79,34894.73,27766.18]},{"c":"CHPC-460","d":"CONGELADOR HORIZONTAL PALETERO CURVO 460L","g":"REFRI. COMERCIAL","u":4,"v":47885.93,"m":[0,0,0,5,0,0,0,0,-1,0,0],"vm":[0.0,0.0,0.0,59857.41,0.0,0.0,0.0,0.0,-11971.48,0,0]},{"c":"D20/3","d":"DESPACHADOR BEBIDAS MOD D20/3 UGOLINI","g":"BEBIDAS","u":2,"v":47416.25,"m":[0,2,0,0,0,0,0,0,0,0,0],"vm":[0.0,47416.25,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"MC-32P-4HP","d":"MOLINO DE CARNE 32P ACERO INOXIDABLE 4HP 220V 3F CON PEDESTAL","g":"PROCESAMIENTO","u":1,"v":44147.69,"m":[0,0,0,0,1,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,44147.69,0.0,0.0,0.0,0.0,0,0]},{"c":"GNAS-03-00","d":"ASADOR DE 3FT SILVER RADIANTES INOX","g":"COCCIÓN","u":5,"v":42938.11,"m":[0,0,0,5,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,42938.11,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"GES-042-000","d":"ESTUFA DE 4 QUEMADORES, PLANCHA DOBLE Y HORNO","g":"COCCIÓN","u":3,"v":60285.0,"m":[2,0,0,0,0,0,0,0,0,0,1],"vm":[40190.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,20095.0]},{"c":"RVC-3PC-1885","d":"REFRIGERADOR DE 3 PUERTAS CRISTAL 1408.6 L","g":"REFRI. COMERCIAL","u":1,"v":39717.6,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,39717.6,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CVC15AB2M-A","d":"CONGELADOR VERTICAL CVC15 PTA ALUM GAB BLANCO","g":"REFRI. COMERCIAL","u":2,"v":39158.65,"m":[0,0,0,0,0,2,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,39158.65,0.0,0.0,0.0,0,0]},{"c":"BMG-3-LP-EG","d":"BAÑO MARIA GAS DE 3  INSERTOS ENTREPAÑO GALV. LP","g":"MOBILIARIO","u":5,"v":66113.05,"m":[0,0,0,0,0,0,3,0,0,0,2],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,37980.84,0.0,0.0,0,28132.21]},{"c":"BMG-4-LP-EG","d":"BAÑO MARIA GAS DE 4  INSERTOS ENTREPAÑO GALV. LP","g":"MOBILIARIO","u":2,"v":31627.17,"m":[0,0,0,0,0,0,2,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,31627.17,0.0,0.0,0,0]},{"c":"GPAS-04-00","d":"ASADOR DE 4FT SILVER RADIANTES  INOX","g":"COCCIÓN","u":3,"v":31500.0,"m":[0,0,0,0,1,1,1,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,10500.0,10500.0,10500.0,0.0,0.0,0,0]},{"c":"MC-32P-2HP","d":"MOLINO DE CARNE 32F ACERO INOXIDABLE 2HP 220V 3F CON PEDESTAL","g":"PROCESAMIENTO","u":1,"v":29431.8,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,29431.8,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"MP-2P-SS-02","d":"MESA PARA PIZZAS 2 PUERTAS 1709MM DE FRENTE","g":"REFRI PROFESIONAL","u":1,"v":28698.91,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,28698.91,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"LIM-40-G","d":"LICUADORA INDUSTRIAL MANUAL 4.0 L GRIS","g":"PROCESAMIENTO","u":3,"v":25055.82,"m":[2,0,0,1,0,0,0,0,0,0,0],"vm":[17569.05,0.0,0.0,7486.77,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"ED-05-NV","d":"EXTRACTOR DE 0.5HP, DIRECTO, VELOCIDAD NO VARIABLE.","g":"MOBILIARIO","u":3,"v":24686.0,"m":[0,3,0,0,0,0,0,0,0,0,0],"vm":[0.0,24686.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CTC-24-SS","d":"CONGELADOR TAPA DE COFRE DE 24 FT CU ICEHAUS TAPA DE INOX","g":"REFRI. COMERCIAL","u":2,"v":23317.22,"m":[0,0,0,0,2,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,23317.22,0.0,0.0,0.0,0.0,0,0]},{"c":"GGR-001-03","d":"SALAMANDRA CON GATILLO DE 5 POSICIONES 2015","g":"COCCIÓN","u":4,"v":44815.7,"m":[0,0,0,0,0,0,0,0,2,2,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,22407.85,22407.85,0]},{"c":"UWB-S","d":"WAFFLERA","g":"SNACKS","u":5,"v":21842.34,"m":[0,0,0,5,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,21842.34,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"AI-20-1T","d":"AMASADORA INDUSTRIAL 20 L 1 VELOCIDAD CON TEMPORIZADOR 110 V","g":"PROCESAMIENTO","u":2,"v":19963.9,"m":[0,0,0,0,2,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,19963.9,0.0,0.0,0.0,0.0,0,0]},{"c":"AI-60-1T","d":"AMASADORA INDUSTRIAL 60 L 1 VELOCIDAD CON TEMPORIZADOR 220 V","g":"PROCESAMIENTO","u":2,"v":35996.7,"m":[0,0,0,0,1,0,0,0,0,0,1],"vm":[0.0,0.0,0.0,0.0,19793.31,0.0,0.0,0.0,0.0,0,16203.39]},{"c":"GH-813","d":"PARRILLA ASADOR DOBLE CONTACTO","g":"SNACKS","u":4,"v":19634.48,"m":[0,0,2,2,0,0,0,0,0,0,0],"vm":[0.0,0.0,9832.06,9802.42,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"BMG-2-LP-EG","d":"BAÑO MARIA GAS DE 2 INSERTOS ENTREPAÑO GALV. LP","g":"MOBILIARIO","u":4,"v":40536.68,"m":[0,0,0,0,0,0,2,0,0,0,2],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,19202.21,0.0,0.0,0,21334.47]},{"c":"GPFO-02-VSH","d":"ESTUFON A GAS PROPANO DE 2 SECCIONES VERTICAL ALTURA ESTANDAR","g":"COCCIÓN","u":2,"v":18149.95,"m":[0,0,0,0,0,0,2,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,18149.95,0.0,0.0,0,0]},{"c":"GPA-211-15","d":"UDM SLIM C/2 QUEM ASADORPLANCHAFREIDOR Y GRAT.","g":"COCCIÓN","u":1,"v":16707.61,"m":[0,0,0,0,0,0,0,1,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,16707.61,0.0,0,0]},{"c":"REB-350-VB","d":"REBANADORA CUCHILLA 350MM VERTICAL DE BANDA","g":"PROCESAMIENTO","u":1,"v":16247.48,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,16247.48,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"D20/2","d":"DESPACHADOR BEBIDAS MOD D20/2 115V 60HZ UGOLINI","g":"BEBIDAS","u":1,"v":15631.9,"m":[0,1,0,0,0,0,0,0,0,0,0],"vm":[0.0,15631.9,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"TFR-10508","d":"FREIDOR A GAS DE 5 LITROS","g":"COCCIÓN","u":5,"v":15600.05,"m":[0,0,0,0,0,0,0,0,5,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,15600.05,0,0]},{"c":"BP-10-G","d":"BATIDORA PLANETARIA 10 L GRIS 3 VELOCIDADES 110 V","g":"PROCESAMIENTO","u":2,"v":15474.96,"m":[0,0,0,1,1,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,7737.48,7737.48,0.0,0.0,0.0,0.0,0,0]},{"c":"AI-40-1T","d":"AMASADORA INDUSTRIAL 40 L 1 VELOCIDAD CON TEMPORIZADOR 110 V","g":"PROCESAMIENTO","u":1,"v":15435.96,"m":[0,0,0,0,0,1,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,15435.96,0.0,0.0,0.0,0,0]},{"c":"BP-30-G","d":"BATIDORA PLANETARIA 30 L GRIS 3 VELOCIDADES 110 V","g":"PROCESAMIENTO","u":1,"v":13427.87,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,13427.87,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"MC-32","d":"MOLINO DE CARNE 32 ACERO INOXIDABLE  1.5HP 110 V 1F","g":"PROCESAMIENTO","u":1,"v":12409.89,"m":[0,0,0,0,1,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,12409.89,0.0,0.0,0.0,0.0,0,0]},{"c":"V-300","d":"CORTADORA DE VEGETALES CON DISCOS H8, H4, D8, T8, P4","g":"PROCESAMIENTO","u":1,"v":8520.36,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,8520.36,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"KIT-FILTERS-4","d":"KIT DE FILTROS TIPO U PARA CAMPANA 4'","g":"MOBILIARIO","u":8,"v":6840.0,"m":[0,0,0,0,0,8,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,6840.0,0.0,0.0,0.0,0,0]},{"c":"DE-1","d":"1-PLATE CREPE MAKER","g":"SNACKS","u":2,"v":6781.78,"m":[0,0,0,2,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,6781.78,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"CM-1G","d":"1-PLATE CREPE MAKER LP GAS","g":"SNACKS","u":2,"v":6585.87,"m":[0,0,0,0,0,0,0,0,2,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,6585.87,0,0]},{"c":"LCD-15C-B","d":"LICUADORA COMERCIAL DIGITAL 1.5 L CON CAPOTA BLANCO","g":"BEBIDAS","u":1,"v":6427.51,"m":[0,0,0,1,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,6427.51,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"LCD-20-N","d":"LICUADORA COMERCIAL DIGITAL 2.0 L  NEGRO","g":"BEBIDAS","u":2,"v":5465.91,"m":[0,0,0,2,0,0,0,0,0,0,0],"vm":[0.0,0.0,0.0,5465.91,0.0,0.0,0.0,0.0,0.0,0,0]},{"c":"KIT-FILTERS-6","d":"KIT DE FILTROS TIPO U PARA CAMPANA 6'","g":"MOBILIARIO","u":1,"v":1212.0,"m":[0,0,0,0,0,1,0,0,0,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,1212.0,0.0,0.0,0.0,0,0]},{"c":"MRA-205-3L","d":"RACK DE 6 MODULARES SIN CAJA DE LUZ","g":"COCCIÓN","u":2,"v":0.02,"m":[0,0,0,0,0,0,0,1,1,0,0],"vm":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.01,0.01,0,0]},{"c":"U-ME-18","d":"MEZCLADORA CON DOBLE UNION 18\"","g":"LAVADO","u":40,"v":61977.3,"m":[0,0,0,0,0,0,0,0,0,40,0],"vm":[0,0,0,0,0,0,0,0,0,61977.3,0]},{"c":"BD-2624","d":"BASE DRAGO DE 2 PIES 635x665x634mm","g":"MOBILIARIO","u":5,"v":10410,"m":[0,0,0,0,0,0,0,0,0,5,0],"vm":[0,0,0,0,0,0,0,0,0,10410,0]},{"c":"BD-2636","d":"BASE DRAGO DE 3 PIES 940x665x634mm","g":"MOBILIARIO","u":15,"v":33705,"m":[0,0,0,0,0,0,0,0,0,15,0],"vm":[0,0,0,0,0,0,0,0,0,33705,0]},{"c":"BD-2648","d":"BASE DRAGO DE 4 PIES 1245x665x634mm","g":"MOBILIARIO","u":15,"v":38430,"m":[0,0,0,0,0,0,0,0,0,15,0],"vm":[0,0,0,0,0,0,0,0,0,38430,0]},{"c":"GFR-321-04","d":"FREIDOR A GAS DE 21 LITROS RS DRAGO GAS NATURAL","g":"COCCIÓN","u":2,"v":21553.51,"m":[0,0,0,0,0,0,0,0,0,0,2],"vm":[0,0,0,0,0,0,0,0,0,0,21553.51]},{"c":"CRMR27","d":"REFIRGERADOR MOD CRMR27 F62684L","g":"OTROS","u":1,"v":32139.77,"m":[0,0,0,0,0,0,0,0,0,0,1],"vm":[0,0,0,0,0,0,0,0,0,0,32139.77]},{"c":"RVC-40-C","d":"REFRIGERADOR VERTICAL 33 PIES DE DOS PUERTAS CORREDIZAS","g":"REFRI. COMERCIAL","u":1,"v":15013.8,"m":[0,0,0,0,0,0,0,0,0,0,1],"vm":[0,0,0,0,0,0,0,0,0,0,15013.8]},{"c":"CHPP-350","d":"CONGELADOR HORIZONTAL PALETERO PLANO 350L ICEHAUS","g":"REFRI. COMERCIAL","u":1,"v":11166.44,"m":[0,0,0,0,0,0,0,0,0,0,1],"vm":[0,0,0,0,0,0,0,0,0,0,11166.44]}],"base":{"tot":36096799,"cat":{"BEBIDAS":2908,"COCCIÓN":23887317,"HORNOS":239089,"LAVADO":80202,"MOBILIARIO":937987,"OTROS":0,"PROCESAMIENTO":157052,"REFRI. COMERCIAL":2305682,"REFRI PROFESIONAL":8461113,"SNACKS":25449}},"scales":[{"pct":0.5,"g":20,"tot":43438922,"mensual":3619910,"trim":10859731,"cat":{"BEBIDAS":3198,"COCCIÓN":28903654,"HORNOS":267780,"LAVADO":92233,"MOBILIARIO":1078685,"OTROS":0,"PROCESAMIENTO":175898,"REFRI. COMERCIAL":2651534,"REFRI PROFESIONAL":10237947,"SNACKS":27994}},{"pct":1.0,"g":30,"tot":46847984,"mensual":3903999,"trim":11711996,"cat":{"BEBIDAS":3344,"COCCIÓN":31053512,"HORNOS":274953,"LAVADO":92233,"MOBILIARIO":1078685,"OTROS":0,"PROCESAMIENTO":180609,"REFRI. COMERCIAL":2882102,"REFRI PROFESIONAL":11253280,"SNACKS":29266}},{"pct":1.5,"g":41,"tot":51025509,"mensual":4252126,"trim":12756377,"cat":{"BEBIDAS":3344,"COCCIÓN":34636610,"HORNOS":274953,"LAVADO":92233,"MOBILIARIO":1219383,"OTROS":0,"PROCESAMIENTO":180609,"REFRI. COMERCIAL":2997386,"REFRI PROFESIONAL":11591725,"SNACKS":29266}},{"pct":2.0,"g":49,"tot":53644186,"mensual":4470349,"trim":13411047,"cat":{"BEBIDAS":3344,"COCCIÓN":35830976,"HORNOS":274953,"LAVADO":92233,"MOBILIARIO":1313182,"OTROS":0,"PROCESAMIENTO":180609,"REFRI. COMERCIAL":3227954,"REFRI PROFESIONAL":12691669,"SNACKS":29266}}],"cat26h2":{"COCCIÓN":12813742.55,"REFRI. COMERCIAL":616184.13,"MOBILIARIO":1255870.54,"REFRI PROFESIONAL":5229567.08,"HORNOS":314400.0,"SNACKS":6585.87,"LAVADO":61977.3,"OTROS":32139.77,"PROCESAMIENTO":16203.39},"cat26ytd":{"COCCIÓN":28487352.12,"REFRI PROFESIONAL":14747118.84,"REFRI. COMERCIAL":2526138.75,"MOBILIARIO":1821182.84,"HORNOS":700644.67,"PROCESAMIENTO":285773.61,"OTROS":193084.86,"BEBIDAS":74941.57,"LAVADO":61977.3,"SNACKS":54844.47},"nov":{"real":3398562.84,"cerrado":true,"skus":34,"facturas":24,"nca":-8425.36,"nuevos":4,"unid":286,"projPrev":4141235,"ratioPrev":1.58,"est":{"season":3765316,"trend":4705114,"lo":2691803,"hi":5590667}}};
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const fM=n=>'$'+Math.round(n).toLocaleString('es-MX');
+const fMs=n=>{n=n||0;const a=Math.abs(n);if(a>=1e6)return '$'+(n/1e6).toFixed(2)+'M';if(a>=1e3)return '$'+(n/1e3).toFixed(1)+'K';return '$'+Math.round(n)};
+const fN=n=>Math.round(n).toLocaleString('es-MX');
+const fP=n=>(n>=0?'+':'')+n.toFixed(1)+'%';
+const cls=n=>n>0.5?'pos':(n<-0.5?'neg':'neu');
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+const kpiCard=k=>`<div class="kpi ${k[3]||''}"><div class="bar"></div><div class="kt">${k[0]}</div><div class="kv">${k[1]}</div><div class="kd">${k[2]}</div>${k[4]||''}</div>`;
+const CATCOL={'COCCIÓN':'#D71920','REFRI PROFESIONAL':'#2A2D31','REFRI. COMERCIAL':'#7A7F87','MOBILIARIO':'#E8724A','HORNOS':'#A81118','PROCESAMIENTO':'#C2C7CE','BEBIDAS':'#C77700','SNACKS':'#1E8E5A','LAVADO':'#DDE0E5','OTROS':'#55585E'};
+const charts={};
+function mk(id,cfg){const el=document.getElementById(id);if(!el)return;if(charts[id])charts[id].destroy();charts[id]=new Chart(el,cfg);}
+Chart.defaults.font.family="'Inter',sans-serif";Chart.defaults.font.size=11.5;Chart.defaults.color='#767b84';Chart.defaults.borderColor='rgba(16,17,19,.08)';
+const moneyTip={callbacks:{label:c=>' '+(c.dataset.label?c.dataset.label+': ':'')+fM(c.parsed.y??c.parsed.x??c.parsed)}};
+const gridX={grid:{display:false}}, gridY={grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>fMs(v)}};
+
+/* ---- estado ---- */
+let ESC=0;
+const S=()=>D.scales[ESC];
+const s26=sum(D.m26.slice(0,6)), s25jj=sum(D.m25.slice(0,6)), total25=sum(D.m25);
+const N=6;
+
+/* ---- noviembre cerrado ---- */
+const NR=11;                       /* meses cerrados con dato real */
+const NOV=(()=>{
+  const J=D.nov, real=D.m26[10], prev=J.projPrev;
+  return {...J,real,prev,err:prev?(real-prev)/prev*100:0,
+          yoy:D.m25[10]?(real-D.m25[10])/D.m25[10]*100:0};
+})();
+
+/* ---- forecast anual: Ene-Nov real, Dic proyectado ---- */
+const FC=(()=>{
+  const real=D.m26.slice(0,NR);
+  const W=[1,1,2,2,3,3,4,5,6,7,8];let wr=0,ws=0;const rats=[];
+  for(let i=0;i<NR;i++){if(D.m25[i]>0){const r=D.m26[i]/D.m25[i];rats.push(r);wr+=r*W[i];ws+=W[i];}}
+  const ratio=ws?wr/ws:1;
+  const mean=sum(rats)/rats.length;
+  const sd=rats.length>1?Math.sqrt(rats.reduce((a,r)=>a+(r-mean)*(r-mean),0)/(rats.length-1)):0;
+  const seasonal=[];for(let mo=NR;mo<12;mo++)seasonal.push(D.m25[mo]*ratio);
+  const sy=sum(real),sx=66,sxx=506,sxy=real.reduce((a,v,i)=>a+(i+1)*v,0);
+  const slope=(NR*sxy-sx*sy)/(NR*sxx-sx*sx),inter=(sy-slope*sx)/NR,avgR=sy/NR;
+  const trend=[];for(let mo=NR+1;mo<=12;mo++){const tv=inter+slope*mo;trend.push(Math.max(0,avgR+(tv-avgR)*0.5));}
+  const proj=seasonal.map((v,i)=>v*0.6+trend[i]*0.4);
+  const bw=Math.min(0.35,ratio>0?sd/ratio:0.1);   /* ampliada en agosto; sep, oct y nov cayeron dentro de la banda */
+  const hi=proj.map(v=>v*(1+bw)),lo=proj.map(v=>Math.max(0,v*(1-bw)));
+  const full=[...real,...proj];
+  return {ratio,proj,hi,lo,full,bw,close:sum(full),closeHi:sum(real)+sum(hi),closeLo:sum(real)+sum(lo)};
+})();
+const s26jj=sum(D.m26.slice(0,NR));   /* acumulado Ene-Nov */
+
+/* ---- selector de escala ---- */
+function drawEscSeg(){
+  document.getElementById('esc-seg').innerHTML=D.scales.map((s,i)=>`<button class="esc ${i==ESC?'on':''}" onclick="setEsc(${i})"><span>Rebate ${s.pct.toFixed(1)}%</span><small>${fMs(s.tot)} · +${s.g}%</small></button>`).join('');
+  const sc=S();
+  document.getElementById('chip-meta').innerHTML=`Meta activa: <b>${fMs(sc.tot)}</b> (${fM(sc.tot)})`;
+  document.getElementById('chip-rebate').innerHTML=`Rebate potencial: <b>${sc.pct.toFixed(1)}%</b> ≈ <b>${fMs(sc.tot*sc.pct/100)}</b>`;
+  const ca=document.getElementById('cb-acum'); if(ca)ca.textContent=fMs(s26jj);
+  const ce=document.getElementById('cb-esc'); if(ce)ce.textContent='Rebate '+sc.pct.toFixed(1)+'%';
+}
+function setEsc(i){ESC=i;drawEscSeg();renderActive();}
+
+/* ---- tab: resumen ---- */
+function renderNov(){
+  const sc=S(), r=NOV.real, a25=D.m25[10], pm=D.m26[9];
+  const rank=D.m26.slice(0,NR).filter(v=>v>r).length+1;
+  document.getElementById('nov-sub').textContent='· mes cerrado · '+NOV.facturas+' facturas · '+NOV.skus+' códigos · '+fN(NOV.unid)+' unidades · neto de notas de crédito (−$'+fN(Math.abs(NOV.nca))+')';
+  document.getElementById('kpi-nov').innerHTML=[
+    ['Noviembre 2026 cerrado',fMs(r),'<span class="'+(NOV.yoy>=0?'up':'down')+'">'+fP(NOV.yoy)+'</span> vs noviembre 2025 ('+fMs(a25)+') · '+rank+'º de '+NR+' meses por volumen · <span class="'+(r>=pm?'up':'down')+'">'+fP((r-pm)/pm*100)+'</span> vs octubre ('+fMs(pm)+')','b-amber'],
+    ['vs meta mensual escala '+sc.pct.toFixed(1)+'%',(r/sc.mensual*100).toFixed(0)+'%','Meta '+fMs(sc.mensual)+' · '+(r>=sc.mensual?'excedente de '+fMs(r-sc.mensual):'faltaron '+fMs(sc.mensual-r)),'b-'+(r>=sc.mensual?'green':'amber'),
+      '<div class="mini-gauge"><span style="width:'+Math.min(100,r/sc.mensual*100)+'%"></span></div>'],
+    ['Acumulado Ene–Nov',fMs(s26jj),(s26jj/sc.tot*100).toFixed(1)+'% de la meta anual · faltan '+fMs(Math.max(0,sc.tot-s26jj))+' en diciembre','b-navy'],
+  ].map(kpiCard).join('');
+  const met=[
+    ['Estacionalidad 2025 × ritmo',NOV.est.season,'Noviembre 2025 ('+fMs(a25)+') × ratio ponderado '+NOV.ratioPrev.toFixed(2),'#F04A50'],
+    ['Tendencia 2026 amortiguada',NOV.est.trend,'Regresión Ene–Oct amortiguada al 50%','#A81118'],
+    ['Proyección publicada',NOV.prev,'La cifra que el dashboard de octubre mostraba para noviembre (60% estacionalidad / 40% tendencia)','#C77700'],
+    ['Piso de la banda (−35%)',NOV.est.lo,'El escenario pesimista del modelo de octubre','#6B7076'],
+  ];
+  document.getElementById('novm-hint').innerHTML='Con datos a octubre el modelo proyectaba <b>'+fM(NOV.prev)+'</b> para noviembre y el mes cerró en <b>'+fM(r)+'</b>: <b class="'+(NOV.err>=0?'up':'down')+'">'+fP(NOV.err)+'</b> de desviación. Cayó <b>dentro de la banda</b> ('+fM(NOV.est.lo)+' – '+fM(NOV.est.hi)+'), pero el modelo sobrestimó por <b>cuarto mes seguido</b> (agosto −56%, septiembre −19%, octubre −9%) y la desviación volvió a ampliarse. El método estacional fue el que más se acercó. Al incorporar noviembre, el ratio ponderado baja de '+NOV.ratioPrev.toFixed(2)+' a '+FC.ratio.toFixed(2)+'.';
+  mk('c-nov',{type:'bar',data:{labels:[...met.map(m=>m[0]),'REAL CERRADO'],datasets:[
+    {label:'Cierre de noviembre',data:[...met.map(m=>m[1]),r],backgroundColor:[...met.map(m=>m[3]),'#1E8E5A'],borderRadius:4}
+  ]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+fM(c.parsed.x)+' · desviación '+fP((c.parsed.x-r)/r*100)}}},
+    scales:{x:{grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>fMs(v)}},y:{grid:{display:false},ticks:{font:{size:10.5}}}}}});
+  const mrows=met.map(m=>{const e=(m[1]-r)/r*100;
+    return `<tr><td><b>${m[0]}</b><div style="font-size:10.5px;color:var(--muted);margin-top:2px">${m[2]}</div></td><td class="num">${fM(m[1])}</td><td class="num ${cls(e)}">${fP(e)}</td></tr>`;}).join('');
+  document.getElementById('t-nov').innerHTML=`<thead><tr><th>Método (modelo con datos a octubre)</th><th class="num">Estimaba noviembre</th><th class="num">Desviación</th></tr></thead><tbody>${mrows}<tr class="tot"><td>REAL CERRADO</td><td class="num">${fM(r)}</td><td class="num">—</td></tr></tbody>`;
+}
+function renderRes(){
+  const sc=S();
+  const metaAcum=sc.mensual*NR, pace=metaAcum?s26jj/metaAcum*100:0, avance=s26jj/sc.tot*100;
+  const yoy=s25jj?(s26-s25jj)/s25jj*100:0;
+  const y7=sum(D.m25.slice(0,NR)), yoy7=y7?(s26jj-y7)/y7*100:0;
+  const estado=FC.close>=sc.tot?['ok','SE ALCANZA']:(FC.closeHi>=sc.tot?['mid','POSIBLE']:['bad','EN RIESGO']);
+  const rebProy=FC.close>=sc.tot?FC.close*sc.pct/100:0;
+  document.getElementById('res-sub').textContent='· Ene–Nov 2026 cerrado · meta escala '+sc.pct.toFixed(1)+'%';
+  document.getElementById('kpi-res').innerHTML=[
+    ['Compra Ene–Nov 2026',fMs(s26jj),'<span class="'+(yoy7>=0?'up':'down')+'">'+fP(yoy7)+'</span> vs Ene–Nov 2025 ('+fMs(y7)+')','b-navy'],
+    ['Semestre Ene–Jun (rebate S1)',fMs(s26),'<span class="'+(yoy>=0?'up':'down')+'">'+fP(yoy)+'</span> vs Ene–Jun 2025 · corte que paga el rebate semestral','b-blue'],
+    ['Meta anual (escala '+sc.pct.toFixed(1)+'%)',fMs(sc.tot),'+'+sc.g+'% vs base 2025 ('+fMs(D.base.tot)+')','b-amber'],
+    ['Avance de meta anual',avance.toFixed(1)+'%','Faltan '+fMs(Math.max(0,sc.tot-s26jj))+' en diciembre','b-green','<div class="mini-gauge"><span style="width:'+Math.min(100,avance)+'%"></span></div>'],
+    ['Ritmo al periodo',pace.toFixed(1)+'%','Deberíamos llevar '+fMs(metaAcum)+' ('+NR+' meses)','b-'+(pace>=100?'green':'blue')],
+    ['Proyección de cierre',fMs(FC.close),'<span class="rstate '+estado[0]+'">'+estado[1]+'</span> rango '+fMs(FC.closeLo)+'–'+fMs(FC.closeHi),'b-purple'],
+  ].map(kpiCard).join('');
+  const s4=D.scales[D.scales.length-1], fal4=Math.max(0,s4.tot-s26jj), h2=sum(D.m26.slice(6,NR))/(NR-6), pes=FC.closeLo>=s4.tot;
+  const mesOk=D.m26[NR-1]>=s4.mensual;
+  const h2m=D.m26.slice(6,NR), h2rank=h2m.filter(v=>v>D.m26[NR-1]).length+1;
+  document.getElementById('warn-res').innerHTML='<b>Lo que falta para la escala de '+s4.pct.toFixed(1)+'%:</b> <b>'+fMs(fal4)+' en diciembre</b>, un solo mes contra los <b>'+fMs(s4.mensual)+'</b> de meta mensual y el ritmo de <b>'+fMs(h2)+'</b> del segundo semestre (Jul–Nov). El cierre proyectado es <b>'+(FC.close/s4.tot*100).toFixed(0)+'%</b> de la meta, '+(pes?'y aun el escenario pesimista ('+fMs(FC.closeLo)+') la alcanza.':'pero el escenario pesimista ('+fMs(FC.closeLo)+') '+(FC.closeLo>=D.scales[2].tot?'ya no alcanza la escala de '+s4.pct.toFixed(1)+'%.':'ya no alcanza ni la escala de '+D.scales[2].pct.toFixed(1)+'% ('+fMs(D.scales[2].tot)+').'))+' Noviembre quedó en el lugar <b>'+h2rank+' de '+h2m.length+'</b> del segundo semestre: <b>'+fMs(D.m26[NR-1])+'</b> ('+(D.m26[NR-1]/s4.mensual*100).toFixed(0)+'% de la meta mensual de la escala '+s4.pct.toFixed(1)+'%)'+(mesOk?'.':'; quedó por debajo de los '+fMs(s4.mensual)+' mensuales que se requieren, así que la escala de '+s4.pct.toFixed(1)+'% se decide en diciembre.');
+  renderNov();
+  document.getElementById('evol-hint').innerHTML='Meta mensual escala '+sc.pct.toFixed(1)+'%: <b>'+fM(sc.mensual)+'</b> · Meta trimestral: <b>'+fM(sc.trim)+'</b> · barra sólida = real Ene–Nov · barra clara = proyección Dic';
+  mk('c-evol',{data:{labels:MES,datasets:[
+    {type:'bar',label:'2026 real',data:D.m26.map((v,i)=>i<NR?v:null),backgroundColor:D.m26.map(v=>v>=sc.mensual?'#1E8E5A':'#D71920'),borderRadius:6},
+    {type:'bar',label:'2026 proyectado',data:FC.full.map((v,i)=>i>=NR?v:null),backgroundColor:'rgba(215,25,32,.22)',borderRadius:6},
+    {type:'line',label:'Meta mensual',data:Array(12).fill(sc.mensual),borderColor:'#2A2D31',borderDash:[6,4],borderWidth:2,pointRadius:0},
+    {type:'line',label:'2025',data:D.m25,borderColor:'#2A2D31',borderWidth:2,pointRadius:2,tension:.3}
+  ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top'},tooltip:{...moneyTip,filter:i=>i.parsed.y!=null}},scales:{x:gridX,y:gridY}}});
+  let rows='';let accR=0,accM=0;
+  for(let i=0;i<NR;i++){const v=D.m26[i];accR+=v;accM+=sc.mensual;const p=sc.mensual?v/sc.mensual*100:0;const pa=accM?accR/accM*100:0;
+    rows+=`<tr><td><b>${MESL[i]}</b></td><td class="num">${fM(sc.mensual)}</td><td class="num">${fM(v)}</td><td class="num ${p>=100?'pos':(p>=80?'':'neg')}">${p.toFixed(0)}%</td><td class="num">${fM(accR)}</td><td class="num ${pa>=100?'pos':(pa>=80?'':'neg')}">${pa.toFixed(0)}%</td></tr>`;}
+  rows+=`<tr class="tot"><td>Semestre Ene–Jun</td><td class="num">${fM(sc.mensual*N)}</td><td class="num">${fM(s26)}</td><td class="num ${s26>=sc.mensual*N?'pos':'neg'}">${(s26/(sc.mensual*N)*100).toFixed(0)}%</td><td class="num">${fM(s26)}</td><td class="num"></td></tr>`;
+  rows+=`<tr class="tot"><td>TOTAL Ene–Nov</td><td class="num">${fM(sc.mensual*NR)}</td><td class="num">${fM(s26jj)}</td><td class="num ${s26jj>=sc.mensual*NR?'pos':'neg'}">${(s26jj/(sc.mensual*NR)*100).toFixed(0)}%</td><td class="num">${fM(s26jj)}</td><td class="num"></td></tr>`;
+  document.getElementById('t-mes').innerHTML=`<thead><tr><th>Mes</th><th class="num">Meta</th><th class="num">Real</th><th class="num">% mes</th><th class="num">Acum. real</th><th class="num">% acum.</th></tr></thead><tbody>${rows}</tbody>`;
+  const cumR=[],cumM=[];let a=0;
+  for(let i=0;i<12;i++){cumM.push(sc.mensual*(i+1));}
+  a=0;for(let i=0;i<NR;i++){a+=D.m26[i];cumR.push(a);}for(let i=NR;i<12;i++)cumR.push(null);
+  a=s26jj;const cp=Array(12).fill(null);cp[NR-1]=s26jj;for(let i=NR;i<12;i++){a+=FC.proj[i-NR];cp[i]=a;}
+  mk('c-acum',{data:{labels:MES,datasets:[
+    {label:'Acumulado real (Ene–Nov)',data:cumR,borderColor:'#D71920',backgroundColor:'rgba(215,25,32,.09)',fill:true,borderWidth:3,tension:.25,pointRadius:3,type:'line'},
+    {label:'Acumulado proyectado',data:cp,borderColor:'#F04A50',borderDash:[6,4],borderWidth:3,tension:.25,pointRadius:3,type:'line'},
+    {label:'Ritmo de meta',data:cumM,borderColor:'#2A2D31',borderWidth:2,pointRadius:0,type:'line'}
+  ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top'},tooltip:{...moneyTip,filter:i=>i.parsed.y!=null}},scales:{x:gridX,y:gridY}}});
+  const ce=Object.entries(D.cat26ytd).sort((a,b)=>b[1]-a[1]);
+  const ctot=sum(ce.map(e=>e[1]));
+  mk('c-cat',{type:'doughnut',data:{labels:ce.map(e=>e[0]),datasets:[{data:ce.map(e=>e[1]),backgroundColor:ce.map(e=>CATCOL[e[0]]||'#9AA0A8'),borderWidth:2,borderColor:'#ffffff'}]},options:{maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'right',labels:{boxWidth:11,font:{size:10.5}}},tooltip:{callbacks:{label:c=>' '+c.label+': '+fM(c.parsed)+' ('+(c.parsed/ctot*100).toFixed(1)+'%)'}}}}});
+}
+
+/* ---- tab: metas por categoría ---- */
+function renderMet(){
+  const sc=S();
+  document.getElementById('met-sub').textContent='· escala '+sc.pct.toFixed(1)+'% · meta anual '+fMs(sc.tot)+' · Ene–Nov cerrados';
+  const cats=[...new Set([...Object.keys(sc.cat),...Object.keys(D.cat26ytd)])];
+  const rows=cats.map(c=>{
+    const anual=sc.cat[c]||0, per=anual/2, r=D.cat26[c]||0, jl=D.cat26h2[c]||0, ytd=r+jl;
+    return {c,anual,per,r,jl,ytd,base:D.base.cat[c]||0,cump:per>0?r/per*100:null,av:anual>0?ytd/anual*100:null,falta:Math.max(0,anual-ytd)};
+  }).filter(x=>x.anual>0||x.ytd>0).sort((a,b)=>b.ytd-a.ytd);
+  const totM=sum(rows.map(x=>x.per)),totR=sum(rows.map(x=>x.r)),totJ=sum(rows.map(x=>x.jl)),totY=totR+totJ;
+  document.getElementById('mc-hint').innerHTML='Meta del periodo <b>'+fM(totM)+'</b> · Real Ene–Jun <b>'+fM(totR)+'</b> · Cumplimiento del semestre <b>'+(totM?(totR/totM*100).toFixed(0):0)+'%</b> · + Jul–Nov <b>'+fM(totJ)+'</b> = <b>'+fM(totY)+'</b> acumulado Ene–Nov';
+  const colorOf=x=>x.cump==null?'#2A2D31':(x.cump>=100?'#1E8E5A':(x.cump>=80?'#C77700':'#D71920'));
+  mk('c-metacat',{type:'bar',data:{labels:rows.map(x=>x.c),datasets:[
+    {label:'Meta Ene–Jun',data:rows.map(x=>x.per),backgroundColor:'#C2C7CE',borderRadius:5,stack:'m'},
+    {label:'Real Ene–Jun',data:rows.map(x=>x.r),backgroundColor:rows.map(colorOf),borderRadius:5,stack:'r'},
+    {label:'Jul–Nov (2º sem.)',data:rows.map(x=>x.jl),backgroundColor:'rgba(199,119,0,.45)',borderRadius:5,stack:'r'}
+  ]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fM(c.parsed.x)}}},scales:{x:{stacked:true,grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>fMs(v)}},y:{stacked:true,grid:{display:false},ticks:{font:{size:10}}}}}});
+  const body=rows.map(x=>{
+    const ct=x.cump==null?'<span class="neu">sin meta</span>':`<span class="${x.cump>=100?'pos':(x.cump>=80?'':'neg')}" style="${x.cump>=80&&x.cump<100?'color:var(--amber-d);font-weight:700':''}">${x.cump.toFixed(0)}%</span>`;
+    return `<tr><td><b>${x.c}</b></td><td class="num">${x.base?fM(x.base):'—'}</td><td class="num">${x.anual?fM(x.anual):'—'}</td><td class="num">${x.per?fM(x.per):'—'}</td><td class="num">${fM(x.r)}</td><td class="num">${ct}</td><td class="num" style="color:var(--amber)">${x.jl?fM(x.jl):'—'}</td><td class="num">${fM(x.ytd)}</td><td class="num">${x.av!=null?x.av.toFixed(0)+'%':'—'}</td><td class="num">${x.falta>0?fM(x.falta):'✓'}</td></tr>`;
+  }).join('');
+  const trow=`<tr class="tot"><td>TOTAL</td><td class="num">${fM(D.base.tot)}</td><td class="num">${fM(sc.tot)}</td><td class="num">${fM(sc.tot/2)}</td><td class="num">${fM(totR)}</td><td class="num ${totR>=sc.tot/2?'pos':'neg'}">${(totR/(sc.tot/2)*100).toFixed(0)}%</td><td class="num" style="color:var(--amber)">${fM(totJ)}</td><td class="num">${fM(totY)}</td><td class="num">${(totY/sc.tot*100).toFixed(0)}%</td><td class="num">${fM(Math.max(0,sc.tot-totY))}</td></tr>`;
+  document.getElementById('t-metacat').innerHTML=`<thead><tr><th>Categoría</th><th class="num">Base 2025</th><th class="num">Meta anual</th><th class="num">Meta Ene–Jun</th><th class="num">Real Ene–Jun</th><th class="num">Cumpl. S1</th><th class="num">Jul–Nov</th><th class="num">Real Ene–Nov</th><th class="num">Avance anual</th><th class="num">Falta (anual)</th></tr></thead><tbody>${body}${trow}</tbody>`;
+  const av=rows.filter(x=>x.anual>0).sort((a,b)=>b.anual-a.anual);
+  document.getElementById('avance-list').innerHTML=av.map(x=>{
+    const pct=x.av||0,w=Math.min(100,pct);
+    const col=pct>=58?'#1E8E5A':(pct>=45?'#C77700':'#D71920');
+    const extra=pct>=100?' · <b style="color:#1E8E5A">meta anual cubierta</b>':(pct>=58?' · <b style="color:#1E8E5A">arriba del ritmo</b>':'');
+    return '<div class="avr"><div class="avr-h"><span class="avr-n">'+x.c+'</span><span class="avr-v"><b style="color:'+col+'">'+pct.toFixed(0)+'%</b> · '+fMs(x.ytd)+' de '+fMs(x.anual)+extra+'</span></div><div class="avr-track"><span class="avr-fill" style="width:'+w+'%;background:'+col+'"></span><i class="avr-50"></i></div></div>';
+  }).join('');
+}
+
+/* ---- tab: rebate ---- */
+function renderReb(){
+  document.getElementById('esc-cards').innerHTML=D.scales.map((s,i)=>{
+    const st=FC.close>=s.tot?['ok','PROYECTADO: SE ALCANZA']:(FC.closeHi>=s.tot?['mid','POSIBLE (ESC. OPTIMISTA)']:['bad','FUERA DE ALCANCE HOY']);
+    const reb=s.tot*s.pct/100;
+    return `<div class="card esc-card ${i==ESC?'sel':''}" onclick="setEsc(${i})">
+      <div class="pct">${s.pct.toFixed(1)}<span style="font-size:14px;color:var(--muted)">% rebate</span></div>
+      <div class="obj">${fMs(s.tot)}</div>
+      <div class="dt">Crecimiento +${s.g}% vs 2025<br>Mensual ${fMs(s.mensual)} · Trim. ${fMs(s.trim)}<br>Rebate potencial ≈ <b style="color:var(--ink)">${fMs(reb)}</b></div>
+      <div style="margin-top:10px"><span class="rstate ${st[0]}">${st[1]}</span></div>
+    </div>`;}).join('');
+  const maxx=D.scales[3].tot*1.06;
+  const wReal=Math.min(100,s26jj/maxx*100), wProj=Math.min(100-wReal,(FC.close-s26jj)/maxx*100);
+  document.getElementById('therm-hint').innerHTML='Real Ene–Nov <b>'+fMs(s26jj)+'</b> + proyección Dic <b>'+fMs(Math.max(0,FC.close-s26jj))+'</b> = cierre estimado <b>'+fMs(FC.close)+'</b>';
+  document.getElementById('therm').innerHTML=
+    '<div class="track"><div class="fill" style="width:'+wReal+'%"></div><div class="proj" style="width:'+wProj+'%"></div></div>'+
+    D.scales.map((s,i)=>'<div class="mark '+(FC.close>=s.tot?'hit':'')+(i%2?' dn':'')+'" style="left:'+(s.tot/maxx*100)+'%"><span>'+s.pct.toFixed(1)+'% · '+fMs(s.tot)+'</span></div>').join('')+
+    '<div class="legend"><span><i style="background:linear-gradient(90deg,#A81118,#D71920)"></i>Real Ene–Nov</span><span><i style="background:repeating-linear-gradient(45deg,rgba(215,25,32,.45) 0 4px,rgba(215,25,32,.22) 4px 8px)"></i>Proyección Dic</span><span><i style="background:#1E8E5A"></i>Objetivo alcanzado (proy.)</span></div>';
+  const best=[...D.scales].reverse().find(s=>FC.close>=s.tot);
+  const bestHi=[...D.scales].reverse().find(s=>FC.closeHi>=s.tot);
+  const vsP=total25?(FC.close-total25)/total25*100:0;
+  document.getElementById('kpi-reb').innerHTML=[
+    ['Cierre esperado 2026',fMs(FC.close),'Rango '+fMs(FC.closeLo)+' – '+fMs(FC.closeHi)+' · '+fP(vsP)+' vs 2025','b-amber'],
+    ['Escala alcanzable (base)',best?best.pct.toFixed(1)+'%':'Ninguna',best?'Rebate ≈ '+fMs(FC.close*best.pct/100)+' sobre compra proyectada':'Se requiere acelerar el ritmo','b-'+(best?'green':'purple')],
+    ['Escala en escenario optimista',bestHi?bestHi.pct.toFixed(1)+'%':'Ninguna',bestHi?'Si el cierre llega a '+fMs(FC.closeHi):'—','b-teal'],
+  ].map(kpiCard).join('');
+  const bandHi=FC.full.map((v,i)=>i<NR-1?null:(i<NR?D.m26[NR-1]:FC.hi[i-NR]));
+  const bandLo=FC.full.map((v,i)=>i<NR-1?null:(i<NR?D.m26[NR-1]:FC.lo[i-NR]));
+  mk('c-fc',{data:{labels:MES,datasets:[
+    {label:'2025',data:D.m25,borderColor:'#2A2D31',backgroundColor:'transparent',borderWidth:2,tension:.3,pointRadius:2,type:'line'},
+    {label:'Banda optimista',data:bandHi,borderColor:'rgba(215,25,32,0)',backgroundColor:'rgba(215,25,32,.10)',pointRadius:0,borderWidth:0,tension:.3,type:'line',fill:'+1'},
+    {label:'Banda pesimista',data:bandLo,borderColor:'rgba(215,25,32,0)',backgroundColor:'transparent',pointRadius:0,borderWidth:0,tension:.3,type:'line'},
+    {label:'2026 real',data:FC.full.map((v,i)=>i<NR?v:null),borderColor:'#D71920',backgroundColor:'rgba(215,25,32,.09)',fill:true,borderWidth:3,tension:.3,pointRadius:3,type:'line'},
+    {label:'2026 proyectado',data:FC.full.map((v,i)=>i>=NR-1?v:null),borderColor:'#F04A50',borderDash:[6,4],borderWidth:3,tension:.3,pointRadius:3,type:'line'}
+  ]},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{filter:it=>it.text.indexOf('Banda')<0}},tooltip:{...moneyTip,filter:it=>it.parsed.y!=null}},scales:{x:gridX,y:gridY}}});
+  let rows='';for(let mo=0;mo<12;mo++){const isR=mo<NR;const v=FC.full[mo];const d=v-D.m25[mo];const p=D.m25[mo]?d/D.m25[mo]*100:0;
+    rows+=`<tr><td><b>${MESL[mo]}</b> ${isR?'<span class="bdg a" style="font-size:9px">real</span>':'<span class="bdg b" style="font-size:9px">proy</span>'}</td><td class="num">${fM(D.m25[mo])}</td><td class="num">${fM(v)}</td><td class="num" style="color:var(--muted)">${isR?'—':fMs(FC.lo[mo-NR])+' – '+fMs(FC.hi[mo-NR])}</td><td class="num ${cls(p)}">${fP(p)}</td></tr>`;}
+  rows+=`<tr class="tot"><td>CIERRE</td><td class="num">${fM(total25)}</td><td class="num">${fM(FC.close)}</td><td class="num" style="color:var(--muted)">${fMs(FC.closeLo)} – ${fMs(FC.closeHi)}</td><td class="num ${cls(vsP)}">${fP(vsP)}</td></tr>`;
+  document.getElementById('t-fc').innerHTML=`<thead><tr><th>Mes</th><th class="num">2025</th><th class="num">2026 (real/proy)</th><th class="num">Rango</th><th class="num">Var %</th></tr></thead><tbody>${rows}</tbody>`;
+  const semRows=D.scales.map(s=>{
+    const semMeta=s.tot/2, ok=s26>=semMeta;
+    return `<tr><td><b>${s.pct.toFixed(1)}%</b></td><td class="num">${fM(semMeta)}</td><td class="num">${fM(s26)}</td><td class="num ${ok?'pos':'neg'}">${(s26/semMeta*100).toFixed(0)}%</td><td>${ok?'<span class="rstate ok">CUMPLIDO</span>':'<span class="rstate bad">NO CUMPLIDO</span>'}</td><td class="num">${ok?fMs(s26*s.pct/100):'—'}</td></tr>`;}).join('');
+  document.getElementById('sem-body').innerHTML='<div class="hint" style="margin-bottom:10px">Cumplimiento del primer semestre contra el 50% de cada objetivo anual · el rebate semestral estimado se calcula sobre la compra real Ene–Jun</div><div class="tbl-scroll" style="max-height:260px"><table><thead><tr><th>Escala</th><th class="num">Meta S1 (50%)</th><th class="num">Real S1</th><th class="num">Cumpl.</th><th>Estado</th><th class="num">Rebate S1 est.</th></tr></thead><tbody>'+semRows+'</tbody></table></div>';
+}
+
+/* ---- tab: comparativo ---- */
+function renderComp(){
+  const dif=s26-s25jj, difp=s25jj?dif/s25jj*100:0;
+  document.getElementById('kpi-comp').innerHTML=[
+    ['Compra Ene–Jun 2025',fMs(s25jj),'Facturado en sistema','b-navy'],
+    ['Compra Ene–Jun 2026',fMs(s26),'Facturado en sistema','b-amber'],
+    ['Diferencia $','<span class="'+(dif>=0?'up':'down')+'">'+(dif>=0?'+':'')+fMs(dif)+'</span>','2026 vs 2025 comparable','b-'+(dif>=0?'green':'purple')],
+    ['Crecimiento','<span class="'+(difp>=0?'up':'down')+'">'+fP(difp)+'</span>','Se requiere +'+S().g+'% anual para la escala '+S().pct.toFixed(1)+'%','b-'+(difp>=S().g?'green':'blue')],
+  ].map(kpiCard).join('');
+  mk('c-comp',{data:{labels:MES.slice(0,NR),datasets:[
+    {type:'bar',label:'2025',data:D.m25.slice(0,NR),backgroundColor:'#9AA0A8',borderRadius:5},
+    {type:'bar',label:'2026 (S1)',data:D.m26.slice(0,NR).map((v,i)=>i>=6?null:v),backgroundColor:'#D71920',borderRadius:5},
+    {type:'bar',label:'Jul–Nov 2026 (2º semestre)',data:D.m26.slice(0,NR).map((v,i)=>i>=6?v:null),backgroundColor:'#1E8E5A',borderRadius:5}
+  ]},options:{maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:{...moneyTip,filter:i=>i.parsed.y!=null}},scales:{x:gridX,y:gridY}}});
+  let rows='';for(let mo=0;mo<6;mo++){const d=D.m26[mo]-D.m25[mo],p=D.m25[mo]?d/D.m25[mo]*100:0;
+    rows+=`<tr><td><b>${MESL[mo]}</b></td><td class="num">${fM(D.m25[mo])}</td><td class="num">${fM(D.m26[mo])}</td><td class="num ${cls(d)}">${(d>=0?'+':'')+fM(d)}</td><td class="num ${cls(p)}">${fP(p)}</td></tr>`;}
+  rows+=`<tr class="tot"><td>TOTAL Ene–Jun</td><td class="num">${fM(s25jj)}</td><td class="num">${fM(s26)}</td><td class="num ${cls(dif)}">${(dif>=0?'+':'')+fM(dif)}</td><td class="num ${cls(difp)}">${fP(difp)}</td></tr>`;
+  const a8=sum(D.m25.slice(0,NR)),b8=s26jj,d8=b8-a8,p8=a8?d8/a8*100:0;
+  for(let mo=6;mo<NR;mo++){const d=D.m26[mo]-D.m25[mo],p=D.m25[mo]?d/D.m25[mo]*100:0;
+    rows+=`<tr><td><b>${MESL[mo]}</b> <span class="bdg a" style="font-size:9px">2º semestre</span></td><td class="num">${fM(D.m25[mo])}</td><td class="num">${fM(D.m26[mo])}</td><td class="num ${cls(d)}">${(d>=0?'+':'')+fM(d)}</td><td class="num ${cls(p)}">${fP(p)}</td></tr>`;}
+  rows+=`<tr class="tot"><td>TOTAL Ene–Nov</td><td class="num">${fM(a8)}</td><td class="num">${fM(b8)}</td><td class="num ${cls(d8)}">${(d8>=0?'+':'')+fM(d8)}</td><td class="num ${cls(p8)}">${fP(p8)}</td></tr>`;
+  document.getElementById('t-comp').innerHTML=`<thead><tr><th>Mes</th><th class="num">2025</th><th class="num">2026</th><th class="num">Var $</th><th class="num">Var %</th></tr></thead><tbody>${rows}</tbody>`;
+  const cats=[...new Set([...Object.keys(D.cat25jj),...Object.keys(D.cat26)])];
+  const cc=cats.map(c=>({c,a:D.cat25jj[c]||0,b:D.cat26[c]||0})).map(x=>({...x,p:x.a?(x.b-x.a)/x.a*100:(x.b>0?100:0)})).sort((x,y)=>(y.a+y.b)-(x.a+x.b));
+  mk('c-compcat',{type:'bar',data:{labels:cc.map(x=>x.c),datasets:[
+    {label:'2025',data:cc.map(x=>x.a),backgroundColor:'#9AA0A8',borderRadius:5},
+    {label:'2026',data:cc.map(x=>x.b),backgroundColor:'#D71920',borderRadius:5}
+  ]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{position:'top'},tooltip:moneyTip},scales:{x:{grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>fMs(v)}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  document.getElementById('t-compcat').innerHTML=`<thead><tr><th>Categoría</th><th class="num">2025</th><th class="num">2026</th><th class="num">Var %</th></tr></thead><tbody>${cc.map(x=>`<tr><td>${x.c}</td><td class="num">${fM(x.a)}</td><td class="num">${fM(x.b)}</td><td class="num ${cls(x.p)}">${fP(x.p)}</td></tr>`).join('')}</tbody>`;
+}
+
+/* ---- tab: productos ---- */
+let prodMode='money';
+let prodSort={k:'v',d:-1};
+function renderProd(){
+  const q=(document.getElementById('s-prod').value||'').trim().toLowerCase();
+  const all=[...D.prods].sort((a,b)=>b.v-a.v);
+  const tt=sum(all.map(a=>a.v));let cu=0;
+  all.forEach(a=>{cu+=a.v;a.abc=tt&&cu/tt*100<=80?'A':(cu/tt*100<=95?'B':'C');});
+  const fil=q?all.filter(a=>a.c.toLowerCase().includes(q)||a.d.toLowerCase().includes(q)||a.g.toLowerCase().includes(q)):all;
+  const totU=sum(all.map(a=>a.u)),lead=all[0],nA=all.filter(a=>a.abc=='A').length;
+  document.getElementById('kpi-prod').innerHTML=[
+    ['SKUs con compra',fN(all.length),q?'<b>'+fN(fil.length)+'</b> coinciden con la búsqueda':'Códigos distintos en Ene–Nov · '+NOV.skus+' con movimiento en noviembre','b-navy'],
+    ['Unidades totales',fN(totU),'Equipos facturados 2026 (Ene–Nov, neto de devoluciones)','b-blue'],
+    ['Producto líder',lead?lead.c:'—',lead?fMs(lead.v)+' · '+(tt?(lead.v/tt*100).toFixed(1):0)+'% de la compra':'','b-amber'],
+    ['Núcleo 80% (clase A)',fN(nA)+' códigos',(all.length?(nA/all.length*100).toFixed(0):0)+'% del catálogo concentra el 80%','b-green'],
+  ].map(kpiCard).join('');
+  const arr=[...fil].sort((a,b)=>prodMode=='money'?b.v-a.v:b.u-a.u).slice(0,20).reverse();
+  document.getElementById('top-hint').innerHTML=q?'Mostrando <b>'+Math.min(20,fil.length)+'</b> de '+fN(fil.length)+' resultados de la búsqueda':'Alterna entre pesos y unidades · responde a la búsqueda';
+  mk('c-top',{type:'bar',data:{labels:arr.map(a=>a.c),datasets:[{label:prodMode=='money'?'Compra $':'Unidades',data:arr.map(a=>prodMode=='money'?a.v:a.u),backgroundColor:'#2A2D31',borderRadius:5}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+(prodMode=='money'?fM(c.parsed.x):fN(c.parsed.x)+' u')+' · '+arr[c.dataIndex].d.slice(0,40)}}},scales:{x:{grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>prodMode=='money'?fMs(v):fN(v)}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  drawProdTable(fil,tt);
+  renderTopMes(fil);
+}
+let mesSel=10;
+function renderTopMes(fil){
+  document.getElementById('tg-mes').innerHTML=MES.slice(0,NR).map((m,i)=>'<button class="'+(i==mesSel?'on':'')+'" data-i="'+i+'">'+m+'</button>').join('');
+  document.querySelectorAll('#tg-mes button').forEach(b=>b.onclick=()=>{mesSel=+b.dataset.i;renderProd();});
+  const key=prodMode=='money'?'vm':'m';
+  const arr=[...fil].filter(a=>a[key]&&a[key][mesSel]>0).sort((x,y)=>y[key][mesSel]-x[key][mesSel]).slice(0,15).reverse();
+  const totMes=sum(fil.map(a=>a[key]?a[key][mesSel]:0));
+  document.getElementById('topmes-hint').innerHTML='Top <b>'+arr.length+'</b> códigos de <b>'+MESL[mesSel]+'</b>'+' por '+(prodMode=='money'?'compra $':'unidades')+' · total del mes '+(prodMode=='money'?fMs(totMes):fN(totMes)+' u')+' · responde a la búsqueda y al selector $/unidades';
+  mk('c-topmes',{type:'bar',data:{labels:arr.map(a=>a.c),datasets:[{label:MESL[mesSel],data:arr.map(a=>a[key][mesSel]),backgroundColor:'#D71920',borderRadius:5}]},options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+(prodMode=='money'?fM(c.parsed.x):fN(c.parsed.x)+' u')+' · '+arr[c.dataIndex].d.slice(0,40)}}},scales:{x:{grid:{color:'rgba(16,17,19,.08)'},ticks:{callback:v=>prodMode=='money'?fMs(v):fN(v)}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+}
+function spark(m){const mx=Math.max(...m,1);return '<span class="spark" title="'+m.map((v,i)=>MES[i]+': '+fN(v)+' u').join(' · ')+'">'+m.map(v=>'<i class="'+(v>0?'':'z')+'" style="height:'+(v>0?Math.max(14,v/mx*100):8)+'%"></i>').join('')+'</span>';}
+function drawProdTable(fil,tt){
+  const rows=[...fil].sort((a,b)=>prodSort.d*((a[prodSort.k]||0)-(b[prodSort.k]||0)));
+  const arrow=k=>prodSort.k==k?(prodSort.d==-1?' ▼':' ▲'):'';
+  const body=rows.map((a,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+a.c+'</b></td><td style="font-size:11px">'+a.d.slice(0,40)+'</td><td style="font-size:11px">'+a.g+'</td><td>'+spark(a.m)+'</td><td class="num">'+fN(a.u)+'</td><td class="num">'+fM(a.v)+'</td><td class="num">'+(tt?(a.v/tt*100).toFixed(1):0)+'%</td><td><span class="bdg '+a.abc.toLowerCase()+'">'+a.abc+'</span></td></tr>').join('');
+  document.getElementById('t-prod').innerHTML='<thead><tr><th>#</th><th>Código</th><th>Descripción</th><th>Categoría</th><th>Ene–Nov</th><th class="num sort" id="th-u">Unid.'+arrow('u')+'</th><th class="num sort" id="th-v">Compra'+arrow('v')+'</th><th class="num">% part.</th><th>ABC</th></tr></thead><tbody>'+(body||'<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:22px">Sin resultados para la búsqueda</td></tr>')+'</tbody>';
+  const th1=document.getElementById('th-u'),th2=document.getElementById('th-v');
+  if(th1)th1.onclick=()=>{prodSort=prodSort.k=='u'?{k:'u',d:-prodSort.d}:{k:'u',d:-1};renderProd();};
+  if(th2)th2.onclick=()=>{prodSort=prodSort.k=='v'?{k:'v',d:-prodSort.d}:{k:'v',d:-1};renderProd();};
+}
+
+/* ---- routing ---- */
+function activeT(){return document.querySelector('.tab.active').dataset.t;}
+function renderActive(){const t=activeT();if(t=='res')renderRes();else if(t=='met')renderMet();else if(t=='reb')renderReb();else if(t=='comp')renderComp();else renderProd();}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById('p-'+b.dataset.t).classList.add('active');renderActive();});
+document.getElementById('s-prod').oninput=renderProd;
+document.querySelectorAll('#tg-prod button').forEach(b=>b.onclick=()=>{prodMode=b.dataset.m;document.querySelectorAll('#tg-prod button').forEach(x=>x.classList.remove('on'));b.classList.add('on');renderProd();});
+
+/* init: seleccionar la escala más alta alcanzable según proyección */
+(()=>{let best=0;D.scales.forEach((s,i)=>{if(FC.close>=s.tot)best=i;});ESC=best;})();
+drawEscSeg();renderRes();
+</script>
+</body>
+</html>
